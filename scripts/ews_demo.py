@@ -1,4 +1,4 @@
-"""Early warning signals before a retailer switches to a competitor.
+"""Drift Watch: early warning signals before a retailer switches to a competitor.
 
 Model: x(t) is the retailer's daily Marico offtake (units, from distributor billing or scan data). It grows logistically towards shelf
 capacity K and is eaten away by competitor pressure c(t), which saturates (Holling type III):

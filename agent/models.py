@@ -1,6 +1,11 @@
-"""Quantitative models behind the business rules.
+"""Pehle's four models. Each business decision in the agent comes from one of them.
 
-1. Stockout risk (when to call): retailer demand for a SKU is a Poisson process with rate
+    Shelf Clock  : when to call      (Poisson stockout risk)
+    Fill Line    : how much to offer (newsvendor quantity)
+    Drift Watch  : who needs a visit (early warning signals of a retailer switching)
+    Peak Pool    : how many lines    (Erlang C queue sizing)
+
+1. Shelf Clock (when to call): retailer demand for a SKU is a Poisson process with rate
    lambda = avg_monthly / 30 units per day. The shelf was last filled with `last_qty` units,
    `t` days ago. If we do not call today, the next delivery arrives after a lead time L, so
 
@@ -8,18 +13,18 @@
 
    where F is the Poisson CDF. Expected lost units are E[(D(t + L) - last_qty)^+].
 
-2. Newsvendor (how much): order up to the smallest S with F(S; lambda (R + L)) >= c_u / (c_u + c_o),
+2. Fill Line (how much), the newsvendor model: order up to the smallest S with F(S; lambda (R + L)) >= c_u / (c_u + c_o),
    where R is the buying cycle, c_u the retailer margin lost per unit short and c_o the cost of
    holding one unsold unit for a cycle. The order is S minus the expected units still on the shelf.
 
-3. Early warning (who is drifting away): a retailer moving from Marico to a competitor behaves like
+3. Drift Watch (who is drifting away): a retailer moving from Marico to a competitor behaves like
    a system approaching a fold bifurcation. Before the switch, recovery from small shocks slows
    down (critical slowing down), so order quantities show rising variance and rising lag-1
    autocorrelation. With weekly order data per outlet, `ews_indicators` computes both and their
    Kendall trend. The workbook only has last, previous and average quantity, so the prototype uses
    `drift_score`, a decline signal built from the same idea.
 
-4. Erlang C (how many lines): sizes concurrent call channels for the peak hour at scale.
+4. Peak Pool (how many lines), Erlang C: sizes concurrent call channels for the peak hour at scale.
 
 Only the standard library is used, so the agent still runs with openpyxl alone.
 """
@@ -78,7 +83,7 @@ def expected_shortfall(stock: int, mu: float) -> float:
     return max(mu - s + below, 0.0)
 
 
-# ------------------------------------------------------------- stockout risk
+# ------------------------------------------------- Shelf Clock: stockout risk
 @dataclass
 class SkuRisk:
     sku: str
@@ -98,7 +103,7 @@ def sku_risk(sku: str, last_qty: int, avg_monthly: float, days_since: int, price
     return SkuRisk(sku, lam, max(last_qty - lam * days_since, 0.0), risk, lost, lost * price)
 
 
-# ---------------------------------------------------------------- newsvendor
+# --------------------------------------------------- Fill Line: newsvendor
 def critical_ratio(cycle_days: int, margin: float = RETAILER_MARGIN, holding: float = HOLDING_RATE_YEAR) -> float:
     cu = margin                                   # margin lost per unit short (share of price)
     co = holding * max(cycle_days, 1) / 365.0     # cost of carrying one unsold unit for a cycle
@@ -113,7 +118,7 @@ def newsvendor_qty(avg_monthly: float, cycle_days: int, on_shelf: float, lead: i
     return max(S - round(on_shelf), 0), cr, S
 
 
-# ------------------------------------------------------------- early warning
+# ------------------------------------------------ Drift Watch: early warning
 def drift_score(history: dict, prices: dict) -> float:
     """Value-weighted share of the retailer's usual Marico business that has fallen away.
 
@@ -168,7 +173,7 @@ def ews_indicators(series: list[float], window: int) -> dict:
     return {"variance": var, "ac1": ac1, "tau_variance": kendall_tau(var), "tau_ac1": kendall_tau(ac1)}
 
 
-# ----------------------------------------------------------------- Erlang C
+# ----------------------------------------------------- Peak Pool: Erlang C
 def erlang_c(n: int, a: float) -> float:
     """Probability that a connected call has to wait for a free channel (n channels, a Erlangs)."""
     if n <= a:

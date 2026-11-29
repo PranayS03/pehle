@@ -1,12 +1,12 @@
-"""Agent lines in Hinglish ('hi') and English ('en'). Persona: Asha, Marico's AI sales assistant."""
+"""Agent lines in Hinglish ('hi') and English ('en'). Persona: Ira, the voice of Pehle (Marico's AI reorder assistant)."""
 
 R = {
     "greet": {
-        "hi": "Namaste{name}! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat {store} se ho rahi hai?",
-        "en": "Hello{name}! This is Asha, Marico's AI sales assistant. Am I speaking with {store}?",
+        "hi": "Namaste{name}! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat {store} se ho rahi hai?",
+        "en": "Hello{name}! This is Ira, Marico's AI sales assistant. Am I speaking with {store}?",
     },
     "greet_native": {
-        "en": "{hello}! This is Asha, Marico's AI sales assistant. Am I speaking with {store}? We can talk in Hindi or English.",
+        "en": "{hello}! This is Ira, Marico's AI sales assistant. Am I speaking with {store}? We can talk in Hindi or English.",
     },
     "wrong_person": {
         "hi": "Maaf kijiye, shayad galat number lag gaya. Aapka samay lene ke liye maafi. Dhanyavaad!",

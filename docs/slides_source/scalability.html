@@ -11,6 +11,8 @@ body{font-family:"Inter",Arial,sans-serif;color:var(--ink)}
 .eb{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
 h1{font-family:"Inter Display","Inter",sans-serif;font-weight:600;font-size:44px;line-height:1.08;margin-top:6px;letter-spacing:-.01em}
 .tag{font-size:14px;color:var(--soft);text-align:right;line-height:1.5}
+.brand{position:absolute;bottom:16px;left:60px;font-size:13px;color:var(--soft);letter-spacing:.02em}.brand b{color:var(--teal);font-family:"Inter Display";font-size:15px;letter-spacing:.01em;margin-right:6px}
+.mdl{display:block;font-family:"Inter";font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:3px}
 .pg{position:absolute;bottom:16px;right:30px;font-size:13px;color:var(--soft)}
 .grid{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
@@ -45,7 +47,7 @@ tr.pk td{background:var(--amber2);font-weight:700}
 <!-- 1 ROLL-OUT -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Scalability approach · 1 of 3</p><h1>From a 1,000-outlet pilot to 5 lakh outlets a day</h1></div>
+    <div><p class="eb">Scalability · 1 of 3 · Rollout</p><h1>1,000 stores to 5 lakh a day, in four gated waves</h1></div>
     <div class="tag">Each wave starts only when the previous<br>one passes its quality gate</div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(4,1fr);flex:1">
@@ -62,13 +64,13 @@ tr.pk td{background:var(--amber2);font-weight:700}
       <ul><li>Add Odia, Assamese with human assist until speech quality is proven</li><li>Self-hosted speech models to cut cost</li><li>Full compliance audit: consent, DND, data protection</li><li>Human telecallers move to high-value and complex accounts</li></ul>
       <div class="gate"><b>Gate:</b> 99.9% uptime; monthly accuracy audit on sampled calls</div></div>
   </div>
-  <span class="pg">1 / 3</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">1 / 3</span>
 </section>
 
 <!-- 2 CAPACITY -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Scalability approach · 2 of 3</p><h1>What 5 lakh calls a day needs</h1></div>
+    <div><p class="eb">Scalability · 2 of 3 · Capacity</p><h1>Peak Pool: sizing the evening rush with a queue model</h1></div>
     <div class="tag">Window shares from the retailer preference data;<br>call length and unit costs are planning assumptions</div>
   </div>
   <div class="grid" style="grid-template-columns:1.05fr 1fr;flex:1">
@@ -80,8 +82,8 @@ tr.pk td{background:var(--amber2);font-weight:700}
         <tr><td>15:00 to 17:00</td><td class="r">19%</td><td class="r">95,000</td><td class="r">1,979</td><td class="r">2,058</td></tr>
         <tr class="pk"><td>17:00 to 19:00 (peak)</td><td class="r">40%</td><td class="r">2,00,000</td><td class="r">4,167</td><td class="r">4,280</td></tr>
       </table>
-      <div class="card" style="padding:12px 16px"><h3>Sizing with the Erlang C queue model</h3>
-        <p style="font-size:17px">Load A = calls per hour × 2.5 min ÷ 60. Channels N are the smallest with P(wait) = C(N, A) ≤ 5%, so a retailer who picks up never hears silence. The answer follows square-root staffing, N ≈ A + β√A with β ≈ 1.76: at this scale the safety margin is under 3% of load, not the 25% rule of thumb. One national pool instead of regional silos is what makes this true.</p></div>
+      <div class="card" style="padding:12px 16px"><h3>Peak Pool · Erlang C sizing</h3>
+        <p style="font-size:17px">Load A = calls per hour × 2.5 min ÷ 60. Channels N are the smallest with P(wait) = C(N, A) ≤ 5%, so a retailer who picks up never hears silence. The answer follows square-root staffing, N ≈ A + β√A with β ≈ 1.76: at this scale the safety margin is under 3% of load, not the 25% rule of thumb. One national pool, not regional silos, keeps it that low.</p></div>
       <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px">
         <div class="card"><p class="big">4,280</p><p class="lbl">AI channels at peak (about 900 fewer than a 25% buffer)</p></div>
         <div class="card"><p class="big">~3,860</p><p class="lbl">telephone lines incl. ringing, after moving flexible calls out of the evening peak</p></div>
@@ -91,9 +93,9 @@ tr.pk td{background:var(--amber2);font-weight:700}
     <div class="grid" style="align-content:start;gap:14px">
       <div class="card"><h3>How the system scales</h3>
         <div class="arch">
-          <div class="row"><b>Schedule</b><div class="boxes"><span class="bx">Call planner: due outlets by window</span><span class="bx">Dialler with retry rules</span></div></div>
+          <div class="row"><b>Schedule</b><div class="boxes"><span class="bx">Shelf Clock planner</span><span class="bx">Dialler with retry rules</span></div></div>
           <div class="row"><b>Voice</b><div class="boxes"><span class="bx a">Multi-carrier SIP pool</span><span class="bx a">Streaming speech to text</span><span class="bx a">Text to speech</span></div></div>
-          <div class="row"><b>Brain</b><div class="boxes"><span class="bx">Conversation engine (stateless)</span><span class="bx">Session store</span><span class="bx">Translation only when needed</span></div></div>
+          <div class="row"><b>Brain</b><div class="boxes"><span class="bx">Ira engine (stateless)</span><span class="bx">Session store</span><span class="bx">Translation on demand</span></div></div>
           <div class="row"><b>Systems</b><div class="boxes"><span class="bx d">Event stream</span><span class="bx d">Distributor order APIs</span><span class="bx d">CRM tasks</span><span class="bx d">Data lake</span></div></div>
         </div>
         <p class="note" style="margin-top:12px">The conversation engine is light Python logic, so the cost of scale sits in telephony and speech. Those scale horizontally per region.</p></div>
@@ -104,16 +106,16 @@ tr.pk td{background:var(--amber2);font-weight:700}
           <tr><td>Language model and servers</td><td class="r">Rs 0.25</td></tr>
           <tr class="pk"><td>Per connected call</td><td class="r">about Rs 2.1</td></tr>
         </table>
-        <p class="note" style="margin-top:8px">About Rs 10.6 lakh a day for 5 lakh calls. Real rates to be negotiated and measured in the pilot.</p></div>
+        <p class="note" style="margin-top:8px">About Rs 10.6 lakh a day for 5 lakh calls; real rates measured in the pilot.</p></div>
     </div>
   </div>
-  <span class="pg">2 / 3</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">2 / 3</span>
 </section>
 
 <!-- 3 LANGUAGES + GEOGRAPHIES -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Scalability approach · 3 of 3</p><h1>Scaling across languages and geographies</h1></div>
+    <div><p class="eb">Scalability · 3 of 3 · Languages and regions</p><h1>Ten languages, one set of models</h1></div>
     <div class="tag">Language mix from the 100-retailer sample:<br>70% prefer a language other than Hindi</div>
   </div>
   <div class="grid" style="grid-template-columns:1fr 1.25fr;flex:1">
@@ -135,7 +137,7 @@ tr.pk td{background:var(--amber2);font-weight:700}
         <li>Number words and local ways of saying quantity</li>
         <li>A natural regional voice and greeting</li>
         <li>200 test calls; order accuracy above 99%</li></ul></div>
-      <div class="card"><h3>Same engine everywhere</h3><p>Business rules, stock checks and order output do not change by language. Only the language layer is added, so each new language is weeks of work, not a rebuild. The prototype already does this for 8 regional languages through translation.</p></div>
+      <div class="card"><h3>Same models everywhere</h3><p>Shelf Clock, Fill Line, Drift Watch, stock checks and order output do not change by language. Only the language layer is added, so each new language is weeks of work, not a rebuild. The prototype already does this for 8 regional languages through translation.</p></div>
       <div class="card"><h3>Geography</h3><ul>
         <li>Calling windows learned per region and outlet</li>
         <li>Regional seasonality and festivals feed quantity suggestions</li>
@@ -147,6 +149,6 @@ tr.pk td{background:var(--amber2);font-weight:700}
         <li>Data protection: masked numbers, regional data storage</li></ul></div>
     </div>
   </div>
-  <span class="pg">3 / 3</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">3 / 3</span>
 </section>
 </body></html>

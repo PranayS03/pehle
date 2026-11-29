@@ -1,111 +1,167 @@
-# Marico AI Sales Caller: General Trade telecalling prototype
+# Pehle
 
-An AI sales agent that calls a General Trade retailer, confirms who it is speaking to, suggests a reorder from purchase history, checks distributor stock, takes the order in Hindi, Hinglish or English, reads it back, gets an explicit "yes" and writes a structured order for the distributor's order management system.
+**A voice agent that calls a General Trade store before its shelf runs dry, takes the reorder in the retailer's own language, and posts a confirmed order to the distributor.**
 
-Built for the Marico x IIT Madras build challenge. All data is the synthetic workbook supplied with the challenge.
+*Pehle* is Hindi for "before". The agent calls before a product runs out, and raises a sales visit before a store drifts to a competitor. The voice on the phone is **Ira**. Every business decision behind her comes from a named, tested model.
 
-## Run it in 2 minutes
+Built for the Marico x IIT Madras IGNITE build challenge (AI-powered General Trade telecalling) by Pranay Saha, M.Tech Industrial Mathematics and Scientific Computing, IIT Madras. All data is the synthetic workbook supplied with the challenge.
 
-You need Python 3.9 or newer and Chrome or Edge (for voice).
+| | |
+|---|---|
+| Tests | 29 of 29 pass: 19 workbook scenarios, 6 surprise scenarios, 4 model and safety checks |
+| Languages | Hindi, Hinglish and English offline; 8 regional languages through an optional language model layer |
+| Voice | Two-way, hands-free, in the browser |
+| Dependencies | Python 3.9+ and `openpyxl` (numpy and matplotlib only for the Drift Watch chart) |
+
+---
+
+## 1. Run it
 
 ```bash
 pip install -r requirements.txt
 python server.py
 ```
 
-Open **http://localhost:8000**, pick a retailer from the call plan, press **Start call** and talk using the mic, or type. Hindi retailers work best for the demo, for example R003 Friends Provisions.
-
-Run the automated tests (19 workbook scenarios + 6 surprise scenarios + 4 model and safety checks):
+Open **http://localhost:8000** in Chrome or Edge. Pick a store from the call plan, press **Start call**, then speak or type. R003 Friends Provisions (Hindi) is a good first call; R100 Sri Lakshmi Stores shows a Drift Watch flag.
 
 ```bash
-python scripts/run_scenarios.py      # writes outputs/scenario_report.md
-python scripts/plan_calls.py         # writes outputs/call_plan.csv
-python scripts/ews_demo.py           # early warning simulation, docs/ews_chart.png (needs numpy, matplotlib)
+python scripts/run_scenarios.py   # all test scenarios   -> outputs/scenario_report.md
+python scripts/plan_calls.py      # today's call plan    -> outputs/call_plan.csv
+python scripts/ews_demo.py        # Drift Watch chart    -> docs/ews_chart.png
 ```
 
-## Regional languages (optional)
-
-Without any API key the agent works fully offline in Hindi (Devanagari or romanised), Hinglish and English. For Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Marathi, Odia and Assamese, switch on the language model layer:
+**Regional languages (optional).** Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Marathi, Odia and Assamese go through a language model, used only for translation:
 
 ```bash
-# Google Gemini (has a free tier)
-export LLM_PROVIDER=gemini GEMINI_API_KEY=your_key
-# or any OpenAI-compatible API
-export LLM_PROVIDER=openai OPENAI_API_KEY=your_key   # optional OPENAI_BASE_URL, OPENAI_MODEL
+export LLM_PROVIDER=gemini GEMINI_API_KEY=your_key      # or
+export LLM_PROVIDER=openai OPENAI_API_KEY=your_key      # optional OPENAI_BASE_URL, OPENAI_MODEL
 python server.py
 ```
 
-On Windows use `set LLM_PROVIDER=gemini` and so on.
+On Windows use `set` instead of `export`.
 
-## How it works
+---
 
-| Layer | Prototype | Production choice |
+## 2. The four models
+
+The language model never decides SKUs, quantities, stock or prices. Those come from the models below (`agent/models.py`, standard library only), so every order traces back to a data point, a formula and a confirmed "yes".
+
+| Model | Decision | Method |
 |---|---|---|
-| Telephony | Browser (simulated call) | SIP trunk / cloud telephony (Exotel, Plivo, Twilio) with consent-based dialling |
-| Speech to text | Browser Web Speech API (hi-IN, en-IN, ta-IN, ...) | Streaming Indic ASR (e.g. Sarvam, Google Chirp, AI4Bharat IndicConformer) |
-| Text to speech | Browser speech synthesis | Natural Indic TTS voices with low latency |
-| Language model | Optional: translates regional languages in and out | Same role, plus a fine-tuned small model for intent fallback |
-| Conversation logic | `agent/dialogue.py` state machine | Same, as a stateless service with Redis session state |
-| Understanding | `agent/nlu.py` rules: products, pack sizes, quantities, intents | Rules + LLM fallback for unseen phrasing |
-| Recommendations | `agent/logic.py` + `agent/models.py`: Poisson stockout risk, newsvendor quantity, early warning | Same models with rates and lead times fitted per outlet from DMS data |
+| **Shelf Clock** | When to call, and whom first | Poisson stockout risk |
+| **Fill Line** | How much to suggest | Newsvendor quantity |
+| **Drift Watch** | Which store needs a person | Early warning signals (critical slowing down) |
+| **Peak Pool** | How many lines at 5 lakh calls a day | Erlang C queue |
+
+### Shelf Clock: when to call
+
+Demand for a product at a store is a Poisson process with rate λ = average monthly quantity ÷ 30 per day. The shelf was filled with *q* units *t* days ago, and an order placed today arrives after L = 2 days.
+
+```
+P(stockout) = P(D(t + L) ≥ q) = 1 − F_Poisson(q − 1; λ(t + L))
+```
+
+A product is due when this is at least 0.5. Stores are ranked by expected lost sales if not called today, Σ price × E[(D(t + L) − q)⁺], and are called inside their preferred window. Example: R003 has 6 products due, a top risk of 94% and Rs 4,151 of sales at risk.
+
+### Fill Line: how much
+
+The agent suggests filling the shelf up to the demand level that balances the margin lost on a stockout (c_u, 20% of price) against the cost of holding an unsold unit for one cycle (c_o, 30% a year). From that it subtracts what is probably still on the shelf, and it never offers more than the distributor's stock.
+
+```
+Q = F⁻¹( c_u / (c_u + c_o) ; λ(R + L) ) − max(0, q − λt)
+```
+
+Example: Saffola Oats 1 kg at R003. The last order was 7; the critical ratio is 0.95, so Ira suggests 9.
+
+### Drift Watch: who needs a visit
+
+A store drifting to a competitor is modelled as a system close to a tipping point (a fold bifurcation), with competitor pressure *c(t)* rising slowly:
+
+```
+dx = [ r x (1 − x/K) − c(t) x² / (1 + x²) ] dt + σ dW
+```
+
+Before the switch, the store's sales recover more slowly from small shocks (critical slowing down), so the rolling variance and lag-1 autocorrelation of its sales rise. `ews_indicators` computes both, with a Kendall trend. In `scripts/ews_demo.py` the alarm fires 44 days before the drop (τ = 0.41 and 0.54).
+
+The workbook has only last, previous and average quantities, not a weekly series. The prototype therefore uses a drift score: the value-weighted share of products whose last order is below both the previous and the average. A score of 0.25 or more raises a sales visit task when the call starts. Today 8 of 100 stores are flagged.
+
+### Peak Pool: line sizing
+
+The model finds the smallest number of channels *N* for a load *A* such that fewer than 5% of answered calls wait for a free channel: C(N, A) ≤ 5%. At the evening peak of 2 lakh calls this gives 4,280 channels, close to square-root staffing N ≈ A + 1.76√A. That is under 3% above the load, against a 25% rule of thumb. Details are in the scalability deck.
+
+### Rules around the models
+
+- **What to pitch:** up to three due products in stock at the store's own distributor, ranked by expected lost sales, with a boost for preferred brands.
+- **When to cross-sell:** once, after the retailer says they are done, and only with a data signal and stock. One "no" ends it.
+- **When to escalate:** the retailer asks for a person or complains, or two turns in a row are unclear. Orders above 3× the typical value are flagged for review. Discount requests are logged, never promised.
+
+---
+
+## 3. Conversation guardrails
+
+- Confirms the store's identity before mentioning any purchase history.
+- Never guesses. Unclear speech, vague quantities ("thoda zyada"), unknown box sizes and ambiguous pack sizes are always clarified.
+- Never accepts more than the available stock. Offers what is available and logs a back-order for the rest.
+- Never adds an out-of-stock SKU. Offers the closest in-stock alternative once and logs the lost demand.
+- Reads back the full order with its value and needs an explicit yes before creating it.
+- Honours do-not-call requests at once and blocks flagged numbers before dialling.
+
+---
+
+## 4. Architecture
+
+| Layer | Prototype (built) | Production (Marico scale) |
+|---|---|---|
+| Telephony | Simulated call in the browser | Cloud telephony / SIP trunks with consent-based dialling |
+| Speech to text | Browser Web Speech API (hi-IN, en-IN, ta-IN, ...) | Streaming Indic ASR tuned on brand names and pack sizes |
+| Text to speech | Browser speech synthesis | Natural Indic voices, under 500 ms latency |
+| Language model | Optional: translates 8 regional languages in and out | Same role; self-hosted translation for cost |
+| Understanding | `agent/nlu.py`: products, pack sizes, quantities, 15 intents | Rules + small intent model trained on transcripts |
+| Conversation | `agent/dialogue.py`: Ira's state machine | Same engine as a stateless service, session state in Redis |
+| Decisions | `agent/models.py` + `agent/logic.py`: Shelf Clock, Fill Line, Drift Watch | Same models, with rates and lead times fitted per outlet |
 | Data | Excel workbook (`agent/data.py`) | DMS / SFA APIs, nightly stock and history sync |
-| Order output | JSON + CSV in `outputs/`, mock OMS endpoint `/api/oms/orders` | Distributor DMS API with idempotent order IDs |
+| Order output | JSON + CSV in `outputs/`; mock OMS endpoint `/api/oms/orders` | Distributor DMS API with idempotent order IDs |
 
-**Design rule:** the language model never decides SKUs, quantities, stock or prices. Those are handled by deterministic, tested rules, so every order can be traced and explained. The model is used only for language.
+---
 
-### Business logic
+## 5. Outputs
 
-Every rule comes from a model in `agent/models.py` (standard library only).
-
-- **When to call: stockout risk.** Demand for each product at an outlet is a Poisson process with rate λ = average monthly quantity / 30 per day. The shelf was filled with `last_qty` units `t` days ago and an order placed today arrives after L = 2 days, so P(stockout) = P(D(t + L) ≥ last_qty) = 1 − F(last_qty − 1; λ(t + L)). A product is due when this is at least 0.5. Retailers are ranked by expected lost sales, Σ price × E[(D(t + L) − last_qty)⁺], and called inside their preferred window. Do-not-call numbers are never dialled.
-- **How much: newsvendor.** Order up to the smallest S with F(S; λ(R + L)) ≥ c_u / (c_u + c_o), where R is the buying cycle, c_u the retailer margin lost per unit short (20% of price) and c_o the cost of holding a unit for one cycle (30% a year). Subtract the expected shelf stock, max(0, last_qty − λt), and cap at distributor stock.
-- **What to recommend:** up to three due products in stock at the retailer's own distributor, ranked by expected lost sales, with a boost for preferred brands.
-- **When to cross-sell:** once per call, after the retailer says they are done, only if the data shows a cross-sell signal and the product is in stock. A "no" is accepted immediately.
-- **When to escalate:** retailer asks for a person, complains, two unclear turns in a row, or the order is above 3x their typical value (flagged for review). Discount requests are never promised; they are logged for the sales team.
-- **Who needs a visit: early warning.** A retailer drifting to a competitor behaves like a system approaching a fold bifurcation: before the switch it recovers more slowly from shocks (critical slowing down), so order variance and lag-1 autocorrelation rise. `ews_indicators` computes both with their Kendall trend for weekly order series; `scripts/ews_demo.py` shows the effect on a simulated outlet (alarm 44 days before the switch). The workbook only has last, previous and average quantities, so the prototype uses a drift score (value-weighted share of products whose last order is below both the previous and the average). Drift ≥ 0.25 raises a sales visit task at the start of the call; 8 of 100 retailers are flagged.
-- **Line sizing at scale: Erlang C.** `lines_needed` sizes call channels so fewer than 5% of answered calls wait: 4,280 channels for the 2 lakh calls in the evening peak (see the scalability deck).
-
-### Safety rules built in
-
-- Confirms the retailer's identity before mentioning any purchase history.
-- Never guesses: unclear speech, vague quantities ("thoda zyada"), unknown box sizes and ambiguous pack sizes are always clarified.
-- Never accepts more than available stock; offers the available quantity and logs a follow-up for the rest.
-- Never adds an out-of-stock SKU; offers the closest in-stock alternative once.
-- Reads back the full order with value and needs an explicit yes before creating it.
-- Respects do-not-call requests immediately and blocks flagged numbers before dialling.
-
-## Outputs
-
-| File | What it is |
+| File | Contents |
 |---|---|
 | `outputs/orders/ORD-*.json` | One structured order per confirmed call |
 | `outputs/order_lines.csv` | Order lines in a flat format any DMS can import |
-| `outputs/tasks_and_events.csv` | Callbacks, escalations, complaints, do-not-call, insights, back-orders, lost demand, early-warning visits |
+| `outputs/tasks_and_events.csv` | Callbacks, escalations, complaints, do-not-call, insights, back-orders, lost demand, Drift Watch visits |
 | `outputs/transcripts/CALL-*.json` | Full transcript and final state of each call |
-| `outputs/call_plan.csv` | Today's prioritised call list with the opening pitch |
-| `outputs/scenario_report.md` | Pass/fail report with full transcripts for every test scenario |
+| `outputs/call_plan.csv` | Today's call plan: run-out risk, sales at risk, drift score, opening pitch |
+| `outputs/scenario_report.md` | Pass or fail, with the full transcript, for every test scenario |
 
-## Project layout
+---
+
+## 6. Project layout
 
 ```
 server.py              web server and API (standard library only)
 web/index.html         operator console with two-way voice
-agent/data.py          loads the workbook
+agent/models.py        Shelf Clock, Fill Line, Drift Watch, Peak Pool
+agent/logic.py         call priority, pitch, cross-sell, escalation rules built on the models
+agent/dialogue.py      Ira's call state machine
+agent/nlu.py           intents, items, quantities
 agent/text.py          Hindi / Hinglish / English normalisation, number words
 agent/catalog.py       product and pack-size matching
-agent/nlu.py           intents, items, quantities
-agent/logic.py         call priority, recommendations, cross-sell, escalation rules
-agent/models.py        Poisson stockout risk, newsvendor, early warning signals, Erlang C
-agent/dialogue.py      the call state machine
-agent/responses.py     what the agent says, in Hinglish and English
+agent/responses.py     what Ira says, in Hinglish and English
 agent/llm.py           optional translation layer (Gemini or OpenAI-compatible)
 agent/oms.py           order and task outputs
-scripts/               scenario tests and call planning
+agent/data.py          workbook loader
+scripts/               scenario tests, call planner, Drift Watch simulation
+docs/                  Pehle_Solution_Presentation.pdf, Pehle_Scalability_Approach.pdf, slide sources
 data/                  synthetic workbook
 ```
 
-## Notes on the data
+---
 
-- The README sheet says 20 call scenarios and 100 inventory rows; the workbook has 19 scenarios and 200 inventory rows (10 distributors x 20 SKUs). The loader reports these differences at start-up instead of failing.
-- R001 Sharma Traders, the retailer used in the brief's sample conversation, is flagged do-not-call, so the agent blocks it. Use R003 or R002 for the demo.
-- Quantities are in sellable units; Saffola Gold is in 1-litre packs, so "10 litre" means 10 units, as the README sheet states.
+## 7. Notes on the data
+
+- The README sheet says 20 call scenarios and 100 inventory rows. The workbook has 19 scenarios and 200 inventory rows (10 distributors × 20 SKUs). The loader reports these differences at start-up instead of failing.
+- R001 Sharma Traders, the store in the brief's sample conversation, is flagged do-not-call, so Pehle blocks it. Use R003 or R002 for the demo.
+- Quantities are in sellable units. Saffola Gold comes in 1-litre packs, so "10 litre" means 10 units, as the README sheet states.
+- The margin, holding cost, lead time and per-call costs are planning assumptions, to be measured in the pilot.

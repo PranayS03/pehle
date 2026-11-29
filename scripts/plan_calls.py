@@ -45,7 +45,7 @@ def main():
     for win in sorted({r["call_window"] for r in yes}):
         n = sum(r["call_window"] == win for r in yes)
         print(f"  {win}: {n} calls")
-    print(f"Early warning: {sum(r['sales_visit'] == 'Yes' for r in rows)} retailers flagged for a sales visit")
+    print(f"Drift Watch: {sum(r['sales_visit'] == 'Yes' for r in rows)} retailers flagged for a sales visit")
 
 
 if __name__ == "__main__":

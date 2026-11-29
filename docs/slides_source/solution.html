@@ -11,6 +11,8 @@ body{font-family:"Inter",Arial,sans-serif;color:var(--ink)}
 .eb{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
 h1{font-family:"Inter Display","Inter",sans-serif;font-weight:600;font-size:44px;line-height:1.08;margin-top:6px;letter-spacing:-.01em}
 .tag{font-size:14px;color:var(--soft);text-align:right;line-height:1.5}
+.brand{position:absolute;bottom:16px;left:60px;font-size:13px;color:var(--soft);letter-spacing:.02em}.brand b{color:var(--teal);font-family:"Inter Display";font-size:15px;letter-spacing:.01em;margin-right:6px}
+.mdl{display:block;font-family:"Inter";font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:3px}
 .pg{position:absolute;bottom:16px;right:30px;font-size:13px;color:var(--soft)}
 .foot{position:absolute;bottom:16px;left:60px;font-size:13px;color:var(--soft)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
@@ -29,7 +31,7 @@ h1{font-family:"Inter Display","Inter",sans-serif;font-weight:600;font-size:44px
 .step span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block}
 .step .n{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.08em}
 .chat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:16px;line-height:1.5}
-.chat p{margin-bottom:6px}.chat .a{color:var(--teal);font-weight:700}.chat .r{color:var(--amber);font-weight:700}
+.chat p{margin-bottom:9px;font-size:17.5px;line-height:1.5}.chat .a{color:var(--teal);font-weight:700}.chat .r{color:var(--amber);font-weight:700}
 table{border-collapse:collapse;width:100%}
 th{font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px}
 td{font-size:17px;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
@@ -57,13 +59,13 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
 <!-- 1 SOLUTION -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Marico x IIT Madras · AI General Trade telecalling</p><h1>Asha: an AI sales caller that takes real orders</h1></div>
-    <div class="tag">Pranay Saha · M.Tech, IIT Madras<br>Working prototype + 29 tested scenarios</div>
+    <div><p class="eb">01 · The solution · Marico x IIT Madras build challenge</p><h1>Pehle: the reorder call that comes before the shelf runs dry</h1></div>
+    <div class="tag">Voice agent <b>Ira</b> on the phone,<br>four named models behind every decision</div>
   </div>
   <div class="flow" style="margin-bottom:18px">
-    <div class="step"><span class="n">01 PLAN</span><b>Who to call today</b><span>Retailers ranked by expected lost sales from a Poisson stockout model, in their calling window. Do-not-call blocked.</span></div>
+    <div class="step"><span class="n">01 PLAN</span><b>Shelf Clock</b><span>Ranks stores by sales lost if not called today; calls in their own window. Do-not-call blocked.</span></div>
     <div class="step"><span class="n">02 VERIFY</span><b>Confirm the shop</b><span>No purchase history is shared until the person confirms the store.</span></div>
-    <div class="step"><span class="n">03 PITCH</span><b>Personal reorder</b><span>Last order and a suggested quantity for up to 3 due, in-stock products.</span></div>
+    <div class="step"><span class="n">03 PITCH</span><b>Fill Line</b><span>Last order plus a newsvendor quantity for up to 3 due, in-stock products.</span></div>
     <div class="step"><span class="n">04 CAPTURE</span><b>Natural ordering</b><span>Hinglish, pack sizes, dozens, boxes, litres, changes midway, corrections.</span></div>
     <div class="step"><span class="n">05 VALIDATE</span><b>Stock and SKU</b><span>Checks the retailer's own distributor; caps at stock, offers alternatives.</span></div>
     <div class="step"><span class="n">06 CONFIRM</span><b>Read back, then yes</b><span>Full order and value read back; explicit yes before anything is created.</span></div>
@@ -72,15 +74,15 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
   <div class="grid" style="grid-template-columns:1.15fr 1fr;flex:1">
     <div class="chat">
       <p style="font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:8px">Real transcript from the prototype · retailer R004, Indore</p>
-      <p><span class="a">Asha:</span> Namaste Anand ji! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Anand Traders se ho rahi hai?</p>
+      <p><span class="a">Ira:</span> Namaste Anand ji! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Anand Traders se ho rahi hai?</p>
       <p><span class="r">Retailer:</span> Haan boliye. Nihar bhi bhejna.</p>
-      <p><span class="a">Asha:</span> Pichhli baar aapne Nihar Naturals 200 ml ke 5 pieces aur 500 ml ke 4 pieces liye the. Is baar kitne bhejun?</p>
+      <p><span class="a">Ira:</span> Pichhli baar aapne Nihar Naturals 200 ml ke 5 pieces aur 500 ml ke 4 pieces liye the. Is baar kitne bhejun?</p>
       <p><span class="r">Retailer:</span> 200 ml ke 5 aur 500 ml ke 4.</p>
-      <p><span class="a">Asha:</span> Theek hai, note kar liye. Aur kuch chahiye?</p>
+      <p><span class="a">Ira:</span> Theek hai, note kar liye. Aur kuch chahiye?</p>
       <p><span class="r">Retailer:</span> Bas.</p>
-      <p><span class="a">Asha:</span> Ek chhota suggestion: Set Wet Hair Gel 250 g aapke baaki products ke saath achha jaata hai. Trial ke liye 3 pieces rakhna chahenge?</p>
+      <p><span class="a">Ira:</span> Ek chhota suggestion: Set Wet Hair Gel 250 g aapke baaki products ke saath achha jaata hai. Trial ke liye 3 pieces rakhna chahenge?</p>
       <p><span class="r">Retailer:</span> Nahi.</p>
-      <p><span class="a">Asha:</span> Koi baat nahi. Main order confirm kar leti hoon: Nihar Naturals 200 ml ke 5 pieces aur 500 ml ke 4 pieces. Kul 972 rupaye. Kya main order place kar doon?</p>
+      <p><span class="a">Ira:</span> Koi baat nahi. Main order confirm kar leti hoon: Nihar Naturals 200 ml ke 5 pieces aur 500 ml ke 4 pieces. Kul 972 rupaye. Kya main order place kar doon?</p>
       <p style="margin-bottom:0"><span class="r">Retailer:</span> Haan. <span class="a">→ Order 1598 created and accepted by the mock OMS</span></p>
     </div>
     <div class="grid" style="grid-template-columns:1fr 1fr;align-content:start">
@@ -88,16 +90,16 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <div class="card"><p class="big">Voice</p><p class="lbl">two-way voice in the browser: speak Hindi, Hinglish or English; hands-free turn taking</p></div>
       <div class="card"><p class="big">10</p><p class="lbl">languages: Hindi and English offline; 8 more through an optional language model layer</p></div>
       <div class="card"><p class="big">0</p><p class="lbl">guesses: vague quantities, unknown box sizes and unclear speech are always clarified</p></div>
-      <div class="card" style="grid-column:1/3;background:var(--teal);border-color:var(--teal);color:#fff"><p style="font-size:18px;line-height:1.45"><b>Design principle:</b> rules decide money, stock and SKUs; the language model only handles language. Every order is traceable to a data point, a rule and a confirmed "yes".</p></div>
+      <div class="card" style="grid-column:1/3;background:var(--teal);border-color:var(--teal);color:#fff"><p style="font-size:18px;line-height:1.45"><b>Design principle:</b> models decide money, stock and SKUs; the language model only handles language. Every order traces back to a data point, a formula and a confirmed "yes".</p></div>
     </div>
   </div>
-  <span class="pg">1 / 5</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">1 / 5</span>
 </section>
 
 <!-- 2 ARCHITECTURE -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Solution architecture and technology stack</p><h1>Language at the edges, deterministic logic at the core</h1></div>
+    <div><p class="eb">02 · Architecture and technology stack</p><h1>Ira does the talking; tested models handle the money</h1></div>
     <div class="tag">Prototype runs on one laptop:<br>Python + browser, no paid services needed</div>
   </div>
   <div class="grid" style="grid-template-columns:1.55fr 1fr;flex:1">
@@ -109,7 +111,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <div class="n">Language model</div><div>Optional (Gemini or OpenAI-compatible): translates 8 regional languages in and out</div><div class="hl">Same role; self-hosted translation for cost; LLM fallback for unseen phrasing</div>
       <div class="n">Understanding</div><div>Rules: Devanagari and Hinglish normalisation, number words, pack sizes, dozens, boxes, litres, 15 intents</div><div class="hl">Rules + small intent model trained on call transcripts</div>
       <div class="n">Conversation</div><div>State machine: verify, pitch, order, cross-sell, confirm, close; one pending clarification at a time</div><div class="hl">Same engine as a stateless service, session state in Redis</div>
-      <div class="n">Decisions</div><div>Call planner, recommender, stock validator, alternatives, escalation rules</div><div class="hl">Rules + uplift model per outlet cluster; scheme engine for approved offers</div>
+      <div class="n">Decisions</div><div>Shelf Clock, Fill Line, Drift Watch (agent/models.py); stock validator, alternatives, escalation rules</div><div class="hl">Same models, rates and lead times fitted per outlet; scheme engine for approved offers</div>
       <div class="n">Data and output</div><div>Excel workbook in; order JSON/CSV, tasks CSV, transcripts out; mock OMS API</div><div class="hl">DMS / SFA / CRM APIs, event stream to data lake, dashboards</div>
     </div>
     <div class="grid" style="align-content:start">
@@ -123,38 +125,38 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <div class="card"><h3>Code</h3><p style="font-size:15px">Python 3, standard library server, one dependency (openpyxl). 10 small modules; scenario test runner; call planner.</p></div>
     </div>
   </div>
-  <span class="pg">2 / 5</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">2 / 5</span>
 </section>
 
 <!-- 3 BUSINESS LOGIC -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Business logic</p><h1>Every decision comes from a model, not a guess</h1></div>
+    <div><p class="eb">03 · Business logic</p><h1>Three models behind every call</h1></div>
     <div class="tag">Example numbers: R003 Friends Provisions, Delhi<br>buys every 12 days, distributor D001</div>
   </div>
   <div class="grid" style="grid-template-columns:1.42fr 1fr;grid-template-rows:minmax(0,1fr);gap:18px;flex:1;min-height:0">
     <div style="display:flex;flex-direction:column;gap:9px;min-height:0">
-      <div class="rule r2"><span class="q">When to call</span><p>Shelf demand is Poisson, λ = avg monthly ÷ 30. A product is due when it is more likely than not to run out before an order placed today arrives (lead time L = 2 days). Retailers ranked by expected lost sales.<br><span class="formula">P(stockout) = 1 − F<sub>Pois</sub>(last − 1; λ(t + L)) ≥ 0.5</span> R003: 6 due, top risk 94%, Rs 4,151 at risk.</p></div>
-      <div class="rule r2"><span class="q">How much</span><p>Newsvendor: order up to the demand quantile that balances margin lost on a stockout (c<sub>u</sub>) against holding a unit for a cycle (c<sub>o</sub>), minus expected shelf stock. Capped at distributor stock.<br><span class="formula">Q = F<sup>−1</sup>(c<sub>u</sub> / (c<sub>u</sub> + c<sub>o</sub>); λ(R + L)) − shelf</span> Saffola Oats 1 kg: last 7, ratio 0.95, suggests 9.</p></div>
-      <div class="rule r2"><span class="q">What to pitch</span><p>Up to 3 due products in stock at the retailer's own distributor, ranked by expected lost sales, with a boost for preferred brands.</p></div>
-      <div class="rule r2"><span class="q">When to cross-sell</span><p>Once, after the retailer says they are done, only with a data signal (77% of retailers) and stock. One "no" ends it.</p></div>
-      <div class="rule r2"><span class="q">When to escalate</span><p>Asks for a person or complains; 2 unclear turns in a row; order above 3× typical value flagged. Discounts are logged, never promised.</p></div>
-      <div class="rule r2 warn"><span class="q">Who needs a visit</span><p>Early warning: value-weighted decline across products (last below previous and average). Drift ≥ 0.25 raises a sales visit before the call: 8 of 100 retailers today.</p></div>
+      <div class="rule r2"><span class="q">When to call<span class="mdl">Shelf Clock</span></span><p>Shelf demand is Poisson, λ = avg monthly ÷ 30. A product is due when it is more likely than not to run out before an order placed today arrives (lead time L = 2 days). Retailers ranked by expected lost sales.<br><span class="formula">P(stockout) = 1 − F<sub>Pois</sub>(last − 1; λ(t + L)) ≥ 0.5</span> R003: 6 due, top risk 94%, Rs 4,151 at risk.</p></div>
+      <div class="rule r2"><span class="q">How much<span class="mdl">Fill Line</span></span><p>Newsvendor: order up to the demand quantile that balances margin lost on a stockout (c<sub>u</sub>) against holding a unit for a cycle (c<sub>o</sub>), minus expected shelf stock. Capped at distributor stock.<br><span class="formula">Q = F<sup>−1</sup>(c<sub>u</sub> / (c<sub>u</sub> + c<sub>o</sub>); λ(R + L)) − shelf</span> Saffola Oats 1 kg: last 7, ratio 0.95, suggests 9.</p></div>
+      <div class="rule r2"><span class="q">What to pitch<span class="mdl">Rule</span></span><p>Up to 3 due products in stock at the retailer's own distributor, ranked by expected lost sales, with a boost for preferred brands.</p></div>
+      <div class="rule r2"><span class="q">When to cross-sell<span class="mdl">Rule</span></span><p>Once, after the retailer says they are done, only with a data signal (77% of retailers) and stock. One "no" ends it.</p></div>
+      <div class="rule r2"><span class="q">When to escalate<span class="mdl">Rule</span></span><p>Asks for a person or complains; 2 unclear turns in a row; order above 3× typical value flagged. Discounts are logged, never promised.</p></div>
+      <div class="rule r2 warn"><span class="q">Who needs a visit<span class="mdl">Drift Watch</span></span><p>Early warning: value-weighted decline across products (last below previous and average). Drift ≥ 0.25 raises a sales visit before the call: 8 of 100 retailers today.</p></div>
     </div>
     <div class="card" style="display:flex;flex-direction:column;padding:14px 16px;min-height:0;overflow:hidden">
-      <h3>Early warning before a retailer switches</h3>
+      <h3>Drift Watch · early warning before a store switches</h3>
       <p style="font-size:16px;line-height:1.45;color:var(--soft)">Loyalty modelled as a system near a fold bifurcation: dx = [r x(1 − x/K) − c(t) x²/(1 + x²)] dt + σ dW, with competitor pressure c(t) rising. Before the switch, recovery from shocks slows down, so variance and lag-1 autocorrelation of offtake rise.</p>
       <img src="../ews_chart.png" style="width:100%;margin-top:8px;flex:1;object-fit:contain;min-height:0">
       <p style="font-size:15px;line-height:1.4;color:var(--soft);margin-top:6px">Simulation (scripts/ews_demo.py): alarm 44 days before the drop. In production the same code runs on weekly orders per outlet.</p>
     </div>
   </div>
-  <span class="pg">3 / 5</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">3 / 5</span>
 </section>
 
 <!-- 4 RELIABILITY + OUTPUT -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Exception handling and structured output</p><h1>Tested on every scenario, including the surprises</h1></div>
+    <div><p class="eb">04 · Exception handling and structured output</p><h1>Twelve hard moments on a call, zero guessed orders</h1></div>
     <div class="tag">Automated runner: scripts/run_scenarios.py<br>full transcripts in outputs/scenario_report.md</div>
   </div>
   <div class="grid" style="grid-template-columns:1.25fr 1fr;flex:1">
@@ -198,13 +200,13 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <div class="card"><h3>Other outputs, every call</h3><p style="font-size:15px"><span class="pill">order_lines.csv</span><span class="pill a">callback</span><span class="pill a">back-order</span><span class="pill a">lost demand</span><span class="pill a">market insight</span><span class="pill r">complaint</span><span class="pill r">escalation</span><span class="pill r">do-not-call</span><span class="pill">transcript</span></p></div>
     </div>
   </div>
-  <span class="pg">4 / 5</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">4 / 5</span>
 </section>
 
 <!-- 5 IMPACT + ROADMAP -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Business impact and roadmap to production</p><h1>From a telecalling cost to a sales channel</h1></div>
+    <div><p class="eb">05 · Business impact and roadmap</p><h1>What Pehle changes for Marico, and the road to production</h1></div>
     <div class="tag">Impact figures are planning assumptions<br>to be validated against a control group in the pilot</div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px">
@@ -229,6 +231,6 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <li>DPDP Act consent records, DND and TRAI compliance, PII masking</li><li>Retention visits from early warnings, measured against a hold-out group</li><li>Lost-demand and insight feeds to supply and marketing</li>
       <li>Monitoring: accuracy audits on sampled calls</li></ul></div>
   </div>
-  <span class="pg">5 / 5</span>
+  <span class="brand"><b>Pehle</b>calls before the shelf runs dry · Pranay Saha, IIT Madras</span><span class="pg">5 / 5</span>
 </section>
 </body></html>

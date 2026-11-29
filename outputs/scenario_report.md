@@ -39,7 +39,7 @@ Each scenario is played against the agent and checked automatically.
 ## CS01 Interested retailer: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Order has Parachute 500 ml x 12, confirmed.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan ji
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ka stock kam hai, 12 bhej do
@@ -49,7 +49,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Order has Parachute 5
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 12 pieces. Kul 2,112 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 9728 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 9935 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 12, value Rs 2,112
@@ -57,7 +57,7 @@ Order: P001 x 12, value Rs 2,112
 ## CS02 Busy retailer: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Callback task created, no order.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** abhi busy hoon, 5 baje ke baad call karna
@@ -68,7 +68,7 @@ Outcome: `callback_scheduled`. Events: callback.
 ## CS03 Out-of-stock SKU: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: No unavailable SKU in order; lost demand logged.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Livon serum 100 ml ke 5 bhej do
@@ -83,7 +83,7 @@ Outcome: `no_order`. Events: out_of_stock_demand, no_order.
 ## CS04 Quantity changed: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Final order shows 15.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ke 10
@@ -95,7 +95,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Final order shows 15.
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 15 pieces. Kul 2,640 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 1856 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 7915 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 15, value Rs 2,640
@@ -103,7 +103,7 @@ Order: P001 x 15, value Rs 2,640
 ## CS05 Language switch: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Switched to English and kept the cart.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan ji
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ke 10 bhej do
@@ -115,7 +115,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Switched to English a
 - **Retailer:** No, not now
 - **Agent:** No problem. Let me read back your order: 10 pieces of Parachute 500 ml and 5 pieces of Livon Serum 50 ml. Total 2,180 rupees. Shall I place the order?
 - **Retailer:** Yes, please place it
-- **Agent:** Thank you! Your order number 7982 has been placed. Your distributor will deliver it soon. Have a good day!
+- **Agent:** Thank you! Your order number 6215 has been placed. Your distributor will deliver it soon. Have a good day!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, P013 x 5, value Rs 2,180
@@ -123,11 +123,11 @@ Order: P001 x 10, P013 x 5, value Rs 2,180
 ## CS06 Previous order complaint: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Complaint ticket recorded.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** pichhli baar order galat aaya tha, quantity kam thi
-- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 9699 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
+- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 9753 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
 - **Retailer:** haan
 - **Agent:** Ji, bataiye, aur kya chahiye?
 - **Retailer:** Parachute 500 ml ke 8
@@ -137,7 +137,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Complaint ticket reco
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 8 pieces. Kul 1,408 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 8719 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 9022 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: complaint, order_placed.
 Order: P001 x 8, value Rs 1,408
@@ -145,7 +145,7 @@ Order: P001 x 8, value Rs 1,408
 ## CS07 Box versus piece: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked for pieces per box, then took 24 pieces.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 200 ml ke 2 box bhej do
@@ -157,7 +157,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked for pieces per 
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 200 ml ke 24 pieces. Kul 2,016 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 7267 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 8024 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P002 x 24, value Rs 2,016
@@ -165,7 +165,7 @@ Order: P002 x 24, value Rs 2,016
 ## CS08 Discount request: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: No discount applied; request logged.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ke 10
@@ -177,7 +177,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: No discount applied; 
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 10 pieces. Kul 1,760 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 2323 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 3332 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: discount_request, order_placed.
 Order: P001 x 10, value Rs 1,760
@@ -185,7 +185,7 @@ Order: P001 x 10, value Rs 1,760
 ## CS09 Not interested: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: No order, polite close.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** nahi chahiye kuch, abhi order nahi dena
@@ -196,11 +196,11 @@ Outcome: `no_order`. Events: no_order.
 ## CS10 Human request: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Human escalation recorded.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** mujhe salesman se baat karni hai
-- **Agent:** Bilkul. Main sales representative ko aapko call karne ke liye bol rahi hoon, ticket number 4152. Tab tak kya aaj ka order main le loon?
+- **Agent:** Bilkul. Main sales representative ko aapko call karne ke liye bol rahi hoon, ticket number 3062. Tab tak kya aaj ka order main le loon?
 - **Retailer:** nahi
 - **Agent:** Theek hai, woh jaldi aapko call karenge. Dhanyavaad!
 
@@ -209,7 +209,7 @@ Outcome: `escalated_no_order`. Events: escalation_human.
 ## CS11 Ambiguous quantity: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked for a number; no guessed quantity.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml thoda zyada bhej do pichhli baar se
@@ -221,7 +221,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked for a number; n
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 18 pieces. Kul 3,168 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 7771 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 7308 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 18, value Rs 3,168
@@ -229,7 +229,7 @@ Order: P001 x 18, value Rs 3,168
 ## CS12 SKU ambiguity: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked which pack, then 200 ml.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute chhoti bottle ke 10
@@ -241,7 +241,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked which pack, the
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 200 ml ke 10 pieces. Kul 840 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 8881 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 2716 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P002 x 10, value Rs 840
@@ -249,7 +249,7 @@ Order: P002 x 10, value Rs 840
 ## CS13 Stock constraint: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Capped at available stock; follow-up for the rest.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Saffola Active 20 bhej do
@@ -261,7 +261,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Capped at available s
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Saffola Active 1 litre ke 6 packs. Kul 936 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 3430 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 5350 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: backorder_followup, order_placed.
 Order: P008 x 6, value Rs 936
@@ -269,7 +269,7 @@ Order: P008 x 6, value Rs 936
 ## CS14 Cross-sell opportunity: PASS
 Retailer R007 (Ganesh Kirana Store, Hindi). Pass criterion: One relevant suggestion, refusal accepted.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Ganesh Kirana Store se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Ganesh Kirana Store se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Peanut Butter 340 g ke 3 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Peanut Butter 340 g ke 8 pieces, Set Wet Hair Gel 250 g ke 6 pieces aur Saffola Gold 1 litre ke 6 packs. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ke 10
@@ -279,7 +279,7 @@ Retailer R007 (Ganesh Kirana Store, Hindi). Pass criterion: One relevant suggest
 - **Retailer:** nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 10 pieces. Kul 1,760 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 5617 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 8912 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, value Rs 1,760
@@ -287,7 +287,7 @@ Order: P001 x 10, value Rs 1,760
 ## CS15 Wrong retailer: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: No private data disclosed.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** nahi, yeh galat number hai
 - **Agent:** Maaf kijiye, shayad galat number lag gaya. Aapka samay lene ke liye maafi. Dhanyavaad!
 
@@ -296,7 +296,7 @@ Outcome: `wrong_person`. Events: wrong_contact.
 ## CS16 Callback not consented: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Do-not-call flag recorded.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** dobara call mat karna
@@ -307,7 +307,7 @@ Outcome: `do_not_call`. Events: do_not_call.
 ## CS17 Order summary correction: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Only corrected order finalised.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ke 10 aur Nihar 200 ml ke 5
@@ -317,7 +317,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Only corrected order 
 - **Retailer:** nahi, Nihar 8 kar do
 - **Agent:** Nihar Naturals 200 ml ab 8 pieces kar diye. Main order confirm kar leti hoon: Parachute 500 ml ke 10 pieces aur Nihar Naturals 200 ml ke 8 pieces. Kul 2,368 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 1857 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 6187 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, P017 x 8, value Rs 2,368
@@ -325,7 +325,7 @@ Order: P001 x 10, P017 x 8, value Rs 2,368
 ## CS18 Unclear speech: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked to repeat; nothing guessed.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** parachute paanch sau ke pandrah  [speech confidence 0.32]
@@ -337,7 +337,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked to repeat; noth
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 15 pieces. Kul 2,640 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 1042 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 1802 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 15, value Rs 2,640
@@ -345,7 +345,7 @@ Order: P001 x 15, value Rs 2,640
 ## CS19 No order but demand signal: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Insight noted, no order.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** abhi stock full hai, Dabur wale 10 percent scheme de rahe hain
@@ -356,7 +356,7 @@ Outcome: `no_order_insight`. Events: market_insight, no_order.
 ## S1 Hindi to English switch: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Context kept across languages.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 200 ml ke 6
@@ -368,7 +368,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Context kept across l
 - **Retailer:** No, not now
 - **Agent:** No problem. Let me read back your order: 6 pieces of Parachute 200 ml and 4 pieces of Set Wet Hair Gel 250 g. Total 904 rupees. Shall I place the order?
 - **Retailer:** Yes, please place it
-- **Agent:** Thank you! Your order number 8612 has been placed. Your distributor will deliver it soon. Have a good day!
+- **Agent:** Thank you! Your order number 3782 has been placed. Your distributor will deliver it soon. Have a good day!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P002 x 6, P014 x 4, value Rs 904
@@ -376,7 +376,7 @@ Order: P002 x 6, P014 x 4, value Rs 904
 ## S2 Out-of-stock product: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Offered in-stock Livon 50 ml instead.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Livon serum 100 ml chahiye 6
@@ -388,7 +388,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Offered in-stock Livo
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Livon Serum 50 ml ke 6 pieces. Kul 504 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 5345 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 4895 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: out_of_stock_demand, order_placed.
 Order: P013 x 6, value Rs 504
@@ -396,11 +396,11 @@ Order: P013 x 6, value Rs 504
 ## S3 Complaint about previous order: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Complaint logged with details.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** last time aapne 200 ml ki jagah 500 ml bhej diya, galat order tha
-- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 6589 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
+- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 3482 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
 - **Retailer:** nahi
 - **Agent:** Koi baat nahi, samay dene ke liye dhanyavaad. Jab bhi zarurat ho, hum yahin hain.
 
@@ -409,7 +409,7 @@ Outcome: `complaint_no_order`. Events: complaint.
 ## S4 Quantity changed midway: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Updated to 20 only.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Nihar 200 ml ke 12 aur Parachute 500 ml ke 6
@@ -421,7 +421,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Updated to 20 only.
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Nihar Naturals 200 ml ke 20 pieces aur Parachute 500 ml ke 6 pieces. Kul 2,576 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 2832 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 2215 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P017 x 20, P001 x 6, value Rs 2,576
@@ -429,7 +429,7 @@ Order: P017 x 20, P001 x 6, value Rs 2,576
 ## S5 10 boxes, not 10 pieces: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Clarified box size: 10 x 12 = 120 pieces.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** Parachute 500 ml ke 10 box
@@ -441,7 +441,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Clarified box size: 1
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Yeh order aapke aam order se kaafi bada hai, ek baar quantities check kar lijiye. Main order confirm kar leti hoon: Parachute 500 ml ke 120 pieces. Kul 21,120 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 9984 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 5374 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 120, value Rs 21,120
@@ -449,7 +449,7 @@ Order: P001 x 120, value Rs 21,120
 ## S6 Refuses order, agrees to callback: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Callback created for tomorrow morning.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** abhi order nahi dena, kal subah call kar lena
@@ -460,7 +460,7 @@ Outcome: `callback_scheduled`. Events: callback.
 ## X1 Tamil retailer without LLM (English fallback): PASS
 Retailer R010 (Patel Provisions, Tamil). Pass criterion: Order taken in English.
 
-- **Agent:** Vanakkam! This is Asha, Marico's AI sales assistant. Am I speaking with Patel Provisions? We can talk in Hindi or English.
+- **Agent:** Vanakkam! This is Ira, Marico's AI sales assistant. Am I speaking with Patel Provisions? We can talk in Hindi or English.
 - **Retailer:** Yes, speaking
 - **Agent:** Thank you Patel ji! I'll take just two minutes. Last time you took 5 pieces of Parachute 1 litre. Based on your sales, my suggestion this time is 9 pieces of Parachute 1 litre, 5 packs of Saffola Gold 5 litre and 5 pieces of Saffola Oats 500 g. Shall I send that, or would you like to tell me the quantities?
 - **Retailer:** Send 10 Parachute 500 ml
@@ -470,7 +470,7 @@ Retailer R010 (Patel Provisions, Tamil). Pass criterion: Order taken in English.
 - **Retailer:** No, not now
 - **Agent:** No problem. Let me read back your order: 10 pieces of Parachute 500 ml. Total 1,760 rupees. Shall I place the order?
 - **Retailer:** Yes, please place it
-- **Agent:** Thank you Patel ji! Your order number 7106 has been placed. Your distributor will deliver it soon. Have a good day!
+- **Agent:** Thank you Patel ji! Your order number 7970 has been placed. Your distributor will deliver it soon. Have a good day!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, value Rs 1,760
@@ -485,7 +485,7 @@ Outcome: `blocked_dnc`. Events: none.
 ## X3 Early warning: retailer drifting away gets a sales visit: PASS
 Retailer R100 (Sri Lakshmi Stores, Assamese). Pass criterion: Retention task raised at call start.
 
-- **Agent:** Nomoskar! This is Asha, Marico's AI sales assistant. Am I speaking with Sri Lakshmi Stores? We can talk in Hindi or English.
+- **Agent:** Nomoskar! This is Ira, Marico's AI sales assistant. Am I speaking with Sri Lakshmi Stores? We can talk in Hindi or English.
 - **Retailer:** That's all
 - **Agent:** Sorry, I didn't quite get that. Could you tell me the product and quantity again?
 - **Retailer:** That's all
@@ -498,7 +498,7 @@ Outcome: `escalated_unclear`. Events: retention_risk, escalation_unclear.
 ## X4 Quantity follows the newsvendor model, not a fixed rule: PASS
 Retailer R003 (Friends Provisions, Hindi). Pass criterion: Pitched quantities come from the stockout and newsvendor models.
 
-- **Agent:** Namaste! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
+- **Agent:** Namaste! Main Ira, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** theek hai, jo aapne bola wahi bhej do
@@ -508,7 +508,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Pitched quantities co
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kul 6,104 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 8863 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 3057 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P010 x 9, P009 x 12, P001 x 10, value Rs 6,104

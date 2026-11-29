@@ -30,13 +30,13 @@ class Suggestion:
 
 # ---------------------------------------------------------------- when to call
 def risks(r: Retailer, ds: DataStore) -> dict:
-    """Poisson stockout risk for every SKU the retailer buys (see agent/models.py)."""
+    """Shelf Clock: Poisson stockout risk for every SKU the retailer buys (see agent/models.py)."""
     return {sku: sku_risk(sku, h.last_qty, h.avg_monthly, h.days_since, ds.products[sku].price)
             for sku, h in r.history.items()}
 
 
 def retention_flag(r: Retailer, ds: DataStore) -> dict:
-    """Early warning: is this retailer drifting to a competitor? Flagged outlets get a sales visit."""
+    """Drift Watch: is this retailer drifting to a competitor? Flagged outlets get a sales visit."""
     score = drift_score(r.history, {s: p.price for s, p in ds.products.items()})
     return {"drift_score": round(score, 3), "at_risk": score >= DRIFT_THRESHOLD}
 
@@ -58,22 +58,22 @@ def call_priority(r: Retailer, ds: DataStore | None = None) -> dict:
     due = [k for k in rk.values() if k.risk >= DUE_THRESHOLD and ds.stock(r.distributor, k.sku) > 0]
     max_risk = max((k.risk for k in rk.values()), default=0.0)
     if not due:
-        return {"eligible": False, "reason": "No product likely to run out before the next delivery",
+        return {"eligible": False, "reason": "Shelf Clock: no product likely to run out before the next delivery",
                 "score": 0.0, "due_skus": 0, "due_value": 0, "max_risk": round(max_risk, 2), **ret}
     lost = sum(k.lost_value for k in due)
     cycle = max(r.purchase_frequency_days, 1)
     due_value = sum(r.history[k.sku].avg_monthly * cycle / 30 * ds.products[k.sku].price for k in due)
-    reason = (f"{len(due)} products likely to run out before an order placed today arrives ({LEAD_TIME_DAYS} days), "
+    reason = (f"Shelf Clock: {len(due)} products likely to run out before an order placed today arrives ({LEAD_TIME_DAYS} days), "
               f"highest risk {max_risk:.0%}; expected lost sales Rs {lost:,.0f} if not called; call in {r.calling_window}")
     if ret["at_risk"]:
-        reason += "; early warning: orders falling, sales visit raised"
+        reason += ". Drift Watch: orders falling, sales visit raised"
     return {"eligible": True, "score": round(lost), "due_skus": len(due), "due_value": round(due_value),
             "lost_value": round(lost), "max_risk": round(max_risk, 2), "reason": reason, **ret}
 
 
 # ---------------------------------------------------------- what and how much
 def suggested_qty(ds: DataStore, r: Retailer, sku: str) -> int:
-    """Newsvendor quantity: order up to the critical-ratio quantile of demand over one cycle plus
+    """Fill Line (newsvendor): order up to the critical-ratio quantile of demand over one cycle plus
     lead time, minus what is expected to be left on the shelf. Capped by distributor stock."""
     h = r.history.get(sku)
     p = ds.products[sku]

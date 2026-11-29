@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marico AI Sales Caller</title>
+<title>Pehle · Marico reorder agent</title>
 <style>
 :root{--bg:#f4f5f7;--panel:#fff;--ink:#17202e;--soft:#5d6779;--line:#e2e5ea;--brand:#0f5c4c;--brand2:#e8f3f0;--warn:#b45309;--warnbg:#fff5e6;--bad:#b42318;--badbg:#fdecea;--ok:#0f7a43;--okbg:#e7f6ee;--agent:#eef2f7;--me:#0f5c4c}
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ pre{background:#0f1726;color:#d6e2f0;padding:10px;border-radius:8px;font-size:11
 </head>
 <body>
 <header>
-  <h1>AI Sales Caller</h1><span class="sub">General Trade · Marico build challenge prototype</span>
+  <h1>Pehle</h1><span class="sub">Calls a General Trade store before its shelf runs dry · Marico x IIT Madras build challenge</span>
   <span class="sp"></span>
   <span id="llm" class="pill off">LLM: checking</span>
   <button id="reset" title="Reload the workbook and restore the stock snapshot">Reset data</button>
@@ -91,7 +91,7 @@ pre{background:#0f1726;color:#d6e2f0;padding:10px;border-radius:8px;font-size:11
     <div class="top">
       <h2>Today's call plan</h2>
       <input id="q" type="text" placeholder="Search name, city, language or ID" aria-label="Search retailers">
-      <div class="muted">Sorted by expected lost sales if not called today (Poisson stockout model). Do-not-call retailers are blocked.</div>
+      <div class="muted">Shelf Clock order: expected lost sales if not called today. Do-not-call retailers are blocked.</div>
     </div>
     <div id="rlist" role="list"></div>
   </section>
@@ -163,7 +163,7 @@ function renderList(){
   const q = $("#q").value.toLowerCase();
   $("#rlist").innerHTML = RET.filter(r => !q || [r.retailer_id, r.name, r.city, r.language].join(" ").toLowerCase().includes(q)).map(r => {
     const b = r.do_not_call ? '<span class="badge b-dnc">Do not call</span>' : r.eligible ? `<span class="badge b-due" title="Expected lost sales if not called today">${inr(r.score)} at risk</span>` : '<span class="badge b-not">Not due</span>';
-    return `<div class="ritem ${sel === r.retailer_id ? "sel" : ""}" data-id="${r.retailer_id}" role="listitem"><span class="n">${esc(r.name)}</span>${b}${r.at_risk ? '<span class="badge b-ret" title="Early warning: orders falling">Drifting</span>' : ""}<span class="m">${r.retailer_id} · ${esc(r.city)} · ${esc(r.language)} · ${esc(r.window)}</span></div>`;
+    return `<div class="ritem ${sel === r.retailer_id ? "sel" : ""}" data-id="${r.retailer_id}" role="listitem"><span class="n">${esc(r.name)}</span>${b}${r.at_risk ? '<span class="badge b-ret" title="Drift Watch: orders falling across products">Drift Watch</span>' : ""}<span class="m">${r.retailer_id} · ${esc(r.city)} · ${esc(r.language)} · ${esc(r.window)}</span></div>`;
   }).join("");
 }
 $("#q").oninput = renderList;
@@ -182,9 +182,9 @@ async function pick(id){
    <span>Preferred brands</span><span>${esc(c.preferred_brands.join(", "))}</span><span>Buys every</span><span>${c.purchase_frequency_days} days</span>
    <span>Typical order</span><span>${inr(c.typical_order_value)}</span><span>Cross-sell signal</span><span>${esc(c.cross_sell)}</span>
    <span>Do not call</span><span>${c.do_not_call ? "Yes" : "No"}</span>
-   <span>Early warning</span><span>${c.priority.at_risk ? "Drifting: sales visit" : "Stable"} (drift ${c.priority.drift_score})</span></div>
-   ${c.recommendations.length ? `<div style="margin-top:10px" class="muted">Planned suggestions</div><table><tr><th>Product</th><th class="n">Last</th><th class="n">Suggest</th><th class="n">Stock</th></tr>${c.recommendations.map(r => `<tr><td>${esc(r.product)}</td><td class="n">${r.last_qty}</td><td class="n"><b>${r.suggested_qty}</b></td><td class="n">${r.stock}</td></tr>`).join("")}</table>` : ""}`;
-  $("#hist").innerHTML = `<table><tr><th>Product</th><th class="n">Last</th><th class="n">Avg/mo</th><th class="n">Days</th><th class="n" title="P(runs out before a delivery ordered today arrives)">Risk</th><th class="n">Stock</th></tr>${c.history.map(h => `<tr><td>${esc(h.product)}</td><td class="n">${h.last_qty}</td><td class="n">${h.avg_monthly}</td><td class="n">${h.days_since}</td><td class="n" style="color:${h.stockout_risk >= 0.5 ? "var(--bad)" : "inherit"}">${Math.round(h.stockout_risk*100)}%</td><td class="n" style="color:${h.stock === 0 ? "var(--bad)" : h.stock_status === "Low stock" ? "var(--warn)" : "inherit"}">${h.stock}</td></tr>`).join("")}</table>`;
+   <span>Drift Watch</span><span>${c.priority.at_risk ? "Drifting: sales visit raised" : "Stable"} (score ${c.priority.drift_score})</span></div>
+   ${c.recommendations.length ? `<div style="margin-top:10px" class="muted">Fill Line suggestions (newsvendor)</div><table><tr><th>Product</th><th class="n">Last</th><th class="n">Suggest</th><th class="n">Stock</th></tr>${c.recommendations.map(r => `<tr><td>${esc(r.product)}</td><td class="n">${r.last_qty}</td><td class="n"><b>${r.suggested_qty}</b></td><td class="n">${r.stock}</td></tr>`).join("")}</table>` : ""}`;
+  $("#hist").innerHTML = `<table><tr><th>Product</th><th class="n">Last</th><th class="n">Avg/mo</th><th class="n">Days</th><th class="n" title="Shelf Clock: P(runs out before a delivery ordered today arrives)">Run-out</th><th class="n">Stock</th></tr>${c.history.map(h => `<tr><td>${esc(h.product)}</td><td class="n">${h.last_qty}</td><td class="n">${h.avg_monthly}</td><td class="n">${h.days_since}</td><td class="n" style="color:${h.stockout_risk >= 0.5 ? "var(--bad)" : "inherit"}">${Math.round(h.stockout_risk*100)}%</td><td class="n" style="color:${h.stock === 0 ? "var(--bad)" : h.stock_status === "Low stock" ? "var(--warn)" : "inherit"}">${h.stock}</td></tr>`).join("")}</table>`;
   $("#chat").innerHTML = '<div class="empty">Press <b>Start call</b>. The agent speaks first.</div>';
   ["#cart", "#events", "#order"].forEach(s => $(s).innerHTML = '<span class="muted">' + ({"#cart":"Empty.","#events":"None yet.","#order":"Created only after the retailer confirms."})[s] + "</span>");
 }
@@ -193,7 +193,7 @@ function bubble(who, text, extra){
   if ($("#chat .empty")) $("#chat").innerHTML = "";
   const d = document.createElement("div");
   d.className = "msg " + who;
-  d.innerHTML = (who === "sys" ? "" : `<div class="w">${who === "agent" ? "Asha · AI agent" : "Retailer"}</div>`) + esc(text) + (extra ? `<div class="x">${esc(extra)}</div>` : "");
+  d.innerHTML = (who === "sys" ? "" : `<div class="w">${who === "agent" ? "Ira · Pehle voice agent" : "Retailer"}</div>`) + esc(text) + (extra ? `<div class="x">${esc(extra)}</div>` : "");
   $("#chat").appendChild(d); $("#chat").scrollTop = 1e9;
 }
 

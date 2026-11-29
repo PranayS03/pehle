@@ -167,7 +167,7 @@ class Call:
         """Critical-slowing-down style signal: orders falling across products. A person visits."""
         ret = retention_flag(self.r, self.ds)
         if ret["at_risk"]:
-            self._event("retention_risk", f"Drift score {ret['drift_score']:.2f}: last orders below previous and "
+            self._event("retention_risk", f"Drift Watch score {ret['drift_score']:.2f}: last orders below previous and "
                         "average on a large share of value. Sales rep visit before the next cycle.")
 
     def _pitch(self) -> list[str]:
