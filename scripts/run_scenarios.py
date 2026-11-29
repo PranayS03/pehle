@@ -131,6 +131,11 @@ def main():
          lambda c: order_qty(c, "P001") == 10 or order_qty(c, "P001") > 0 or c.order is not None, "Order taken in English"),
         ("X2", "Do-not-call retailer is never dialled", "R001", [],
          lambda c: c.outcome == "blocked_dnc", "Call blocked before dialling"),
+        ("X3", "Early warning: retailer drifting away gets a sales visit", "R100", [],
+         lambda c: "retention_risk" in types(c), "Retention task raised at call start"),
+        ("X4", "Quantity follows the newsvendor model, not a fixed rule", R, ["haan", "theek hai, jo aapne bola wahi bhej do"],
+         lambda c: bool(c.pitched) and all(order_qty(c, s.sku) in (s.qty, 0) for s in c.pitched) and c.order is not None,
+         "Pitched quantities come from the stockout and newsvendor models"),
     ]
 
     rows, md = [], ["# Scenario test report", "", "Each scenario is played against the agent and checked automatically.", ""]

@@ -16,7 +16,7 @@ from agent import llm
 from agent.catalog import Catalog
 from agent.data import DataStore
 from agent.dialogue import Call
-from agent.logic import ESCALATION_RULES, call_priority, recommendations
+from agent.logic import ESCALATION_RULES, call_priority, recommendations, risks
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(ROOT, "web")
@@ -33,12 +33,14 @@ def retailer_card(rid: str) -> dict:
     ds, cat = STATE["ds"], STATE["cat"]
     r = ds.retailers[rid]
     pri = call_priority(r, ds)
+    rk = risks(r, ds)
     hist = []
     for sku, h in sorted(r.history.items(), key=lambda kv: kv[1].days_since):
         p = ds.products[sku]
         hist.append({"sku_id": sku, "product": cat.say(sku), "last_qty": h.last_qty, "prev_qty": h.prev_qty,
                      "avg_monthly": h.avg_monthly, "days_since": h.days_since,
-                     "stock": ds.stock(r.distributor, sku), "stock_status": ds.stock_status(r.distributor, sku)})
+                     "stock": ds.stock(r.distributor, sku), "stock_status": ds.stock_status(r.distributor, sku),
+                     "stockout_risk": round(rk[sku].risk, 3)})
     recs = [{"sku_id": s.sku, "product": cat.say(s.sku), "suggested_qty": s.qty, "last_qty": s.last_qty,
              "stock": s.stock, "reason": s.reason} for s in recommendations(ds, r)]
     return {
@@ -58,7 +60,7 @@ def plan() -> list[dict]:
         pri = call_priority(r, ds)
         rows.append({"retailer_id": r.rid, "name": r.name, "city": r.city, "language": r.language,
                      "window": r.calling_window, "eligible": pri["eligible"], "score": pri["score"], "reason": pri["reason"],
-                     "do_not_call": r.do_not_call})
+                     "do_not_call": r.do_not_call, "max_risk": pri.get("max_risk", 0), "at_risk": pri.get("at_risk", False)})
     rows.sort(key=lambda x: (-x["eligible"], -x["score"], x["retailer_id"]))
     return rows
 

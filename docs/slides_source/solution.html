@@ -43,6 +43,7 @@ td.c{text-align:center}
 .rule{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:8px;padding:14px 20px}
 .rule .q{font-weight:700;font-size:23px;color:var(--teal);font-family:"Inter Display"}
 .rule p{font-size:18.5px;line-height:1.5}
+.rule.r2{grid-template-columns:165px 1fr;padding:8px 16px;gap:14px;flex:1 1 auto}.rule.r2 .q{font-size:19px}.rule.r2 p{font-size:15.5px;line-height:1.42}.rule.warn{border-left-color:var(--amber)}.rule.warn .q{color:var(--amber)}
 .formula{font-family:"DejaVu Sans Mono",monospace;font-size:15.5px;background:var(--teal2);color:var(--ink);padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px}
 pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;background:#10202a;color:#d8e6e2;padding:14px;border-radius:8px;white-space:pre}
 .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--teal2);color:var(--teal);margin:0 4px 4px 0}
@@ -57,10 +58,10 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
 <section class="s">
   <div class="top">
     <div><p class="eb">Marico x IIT Madras · AI General Trade telecalling</p><h1>Asha: an AI sales caller that takes real orders</h1></div>
-    <div class="tag">Pranay Saha · M.Tech, IIT Madras<br>Working prototype + 27 tested scenarios</div>
+    <div class="tag">Pranay Saha · M.Tech, IIT Madras<br>Working prototype + 29 tested scenarios</div>
   </div>
   <div class="flow" style="margin-bottom:18px">
-    <div class="step"><span class="n">01 PLAN</span><b>Who to call today</b><span>Retailers ranked by value of products due for reorder, in their calling window. Do-not-call blocked.</span></div>
+    <div class="step"><span class="n">01 PLAN</span><b>Who to call today</b><span>Retailers ranked by expected lost sales from a Poisson stockout model, in their calling window. Do-not-call blocked.</span></div>
     <div class="step"><span class="n">02 VERIFY</span><b>Confirm the shop</b><span>No purchase history is shared until the person confirms the store.</span></div>
     <div class="step"><span class="n">03 PITCH</span><b>Personal reorder</b><span>Last order and a suggested quantity for up to 3 due, in-stock products.</span></div>
     <div class="step"><span class="n">04 CAPTURE</span><b>Natural ordering</b><span>Hinglish, pack sizes, dozens, boxes, litres, changes midway, corrections.</span></div>
@@ -83,7 +84,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <p style="margin-bottom:0"><span class="r">Retailer:</span> Haan. <span class="a">→ Order 1598 created and accepted by the mock OMS</span></p>
     </div>
     <div class="grid" style="grid-template-columns:1fr 1fr;align-content:start">
-      <div class="card"><p class="big">27 / 27</p><p class="lbl">test scenarios pass: all 19 in the workbook, the 6 surprise scenarios and 2 safety checks</p></div>
+      <div class="card"><p class="big">29 / 29</p><p class="lbl">test scenarios pass: all 19 in the workbook, the 6 surprise scenarios and 4 model and safety checks</p></div>
       <div class="card"><p class="big">Voice</p><p class="lbl">two-way voice in the browser: speak Hindi, Hinglish or English; hands-free turn taking</p></div>
       <div class="card"><p class="big">10</p><p class="lbl">languages: Hindi and English offline; 8 more through an optional language model layer</p></div>
       <div class="card"><p class="big">0</p><p class="lbl">guesses: vague quantities, unknown box sizes and unclear speech are always clarified</p></div>
@@ -128,15 +129,24 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
 <!-- 3 BUSINESS LOGIC -->
 <section class="s">
   <div class="top">
-    <div><p class="eb">Business logic</p><h1>Five decisions, each with a clear rule</h1></div>
+    <div><p class="eb">Business logic</p><h1>Every decision comes from a model, not a guess</h1></div>
     <div class="tag">Example numbers: R003 Friends Provisions, Delhi<br>buys every 12 days, distributor D001</div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr;gap:12px;flex:1;grid-auto-rows:1fr">
-    <div class="rule"><span class="q">When to call</span><p>A product is <b>due</b> when days since its last order reach 80% of the retailer's buying cycle. Retailers are ranked by the expected value of due, in-stock products and called inside their preferred window. Do-not-call numbers are never dialled.<br><span class="formula">due if days_since ≥ 0.8 × cycle · priority = Σ avg_monthly × cycle/30 × price</span> &nbsp;R003: 9 products due, about Rs 6,944.</p></div>
-    <div class="rule"><span class="q">What to recommend</span><p>Up to 3 due products that are in stock at the retailer's own distributor, ranked by expected value, with a 25% boost for brands the retailer prefers. Out-of-stock items are never pitched.</p></div>
-    <div class="rule"><span class="q">How much</span><p>The average of the last order and one buying cycle of usual demand, never above available stock. Retailers can accept the suggestion, say "same as last time", or give their own number.<br><span class="formula">qty = round((last_qty + avg_monthly × cycle/30) / 2), capped at stock</span> &nbsp;R003, Saffola Oats 1 kg: last 7 → suggests 6.</p></div>
-    <div class="rule"><span class="q">When to cross-sell</span><p>Once per call, only after the retailer says they are done, only when the data shows a signal (77% of retailers have one: trade-up, Saffola Gold replenishment, Livon / Set Wet, Saffola Oats) and the product is in stock. One "no" ends it.</p></div>
-    <div class="rule"><span class="q">When to escalate</span><p>Immediately when the retailer asks for a person or complains; after 2 unclear turns in a row; orders above 3× the retailer's typical value are flagged for review. Discount requests are never promised; they go to the sales team as a logged request.</p></div>
+  <div class="grid" style="grid-template-columns:1.42fr 1fr;grid-template-rows:minmax(0,1fr);gap:18px;flex:1;min-height:0">
+    <div style="display:flex;flex-direction:column;gap:9px;min-height:0">
+      <div class="rule r2"><span class="q">When to call</span><p>Shelf demand is Poisson, λ = avg monthly ÷ 30. A product is due when it is more likely than not to run out before an order placed today arrives (lead time L = 2 days). Retailers ranked by expected lost sales.<br><span class="formula">P(stockout) = 1 − F<sub>Pois</sub>(last − 1; λ(t + L)) ≥ 0.5</span> R003: 6 due, top risk 94%, Rs 4,151 at risk.</p></div>
+      <div class="rule r2"><span class="q">How much</span><p>Newsvendor: order up to the demand quantile that balances margin lost on a stockout (c<sub>u</sub>) against holding a unit for a cycle (c<sub>o</sub>), minus expected shelf stock. Capped at distributor stock.<br><span class="formula">Q = F<sup>−1</sup>(c<sub>u</sub> / (c<sub>u</sub> + c<sub>o</sub>); λ(R + L)) − shelf</span> Saffola Oats 1 kg: last 7, ratio 0.95, suggests 9.</p></div>
+      <div class="rule r2"><span class="q">What to pitch</span><p>Up to 3 due products in stock at the retailer's own distributor, ranked by expected lost sales, with a boost for preferred brands.</p></div>
+      <div class="rule r2"><span class="q">When to cross-sell</span><p>Once, after the retailer says they are done, only with a data signal (77% of retailers) and stock. One "no" ends it.</p></div>
+      <div class="rule r2"><span class="q">When to escalate</span><p>Asks for a person or complains; 2 unclear turns in a row; order above 3× typical value flagged. Discounts are logged, never promised.</p></div>
+      <div class="rule r2 warn"><span class="q">Who needs a visit</span><p>Early warning: value-weighted decline across products (last below previous and average). Drift ≥ 0.25 raises a sales visit before the call: 8 of 100 retailers today.</p></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;padding:14px 16px;min-height:0;overflow:hidden">
+      <h3>Early warning before a retailer switches</h3>
+      <p style="font-size:16px;line-height:1.45;color:var(--soft)">Loyalty modelled as a system near a fold bifurcation: dx = [r x(1 − x/K) − c(t) x²/(1 + x²)] dt + σ dW, with competitor pressure c(t) rising. Before the switch, recovery from shocks slows down, so variance and lag-1 autocorrelation of offtake rise.</p>
+      <img src="../ews_chart.png" style="width:100%;margin-top:8px;flex:1;object-fit:contain;min-height:0">
+      <p style="font-size:15px;line-height:1.4;color:var(--soft);margin-top:6px">Simulation (scripts/ews_demo.py): alarm 44 days before the drop. In production the same code runs on weekly orders per outlet.</p>
+    </div>
   </div>
   <span class="pg">3 / 5</span>
 </section>
@@ -198,10 +208,10 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
     <div class="tag">Impact figures are planning assumptions<br>to be validated against a control group in the pilot</div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px">
-    <div class="card"><h3>Engagement</h3><p style="font-size:16.5px">Every due outlet called in its own window and language; callbacks never forgotten.</p></div>
+    <div class="card"><h3>Engagement</h3><p style="font-size:16.5px">Outlets called just before they run out, in their own window and language; callbacks never forgotten.</p></div>
     <div class="card"><h3>Productivity</h3><p style="font-size:16.5px">Calls run in parallel: no cap of about 100 calls per telecaller per day.</p></div>
     <div class="card"><h3>Conversion</h3><p style="font-size:16.5px">Calls timed to the buying cycle, with the retailer's own last order as the opening.</p></div>
-    <div class="card"><h3>Order value</h3><p style="font-size:16.5px">Cycle-based quantities plus one cross-sell; 77% of outlets carry a signal.</p></div>
+    <div class="card"><h3>Order value</h3><p style="font-size:16.5px">Newsvendor quantities plus one cross-sell; 77% of outlets carry a signal.</p></div>
     <div class="card"><h3>Assortment</h3><p style="font-size:16.5px">Outlets buy 10 of 20 SKUs: trials of the missing 10 grow distribution.</p></div>
     <div class="card"><h3>Cost per order</h3><p style="font-size:16.5px">About Rs 2 to 3 per AI call vs about Rs 10 per human call (assumption).</p></div>
   </div>
@@ -211,12 +221,12 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;ba
       <li>Live DMS stock and order APIs</li><li>Human review of every order for the first 2 weeks</li>
       <li>KPIs: connect rate, conversion, order value, accuracy, opt-out rate</li></ul></div>
     <div class="phase" style="border-top-color:var(--amber)"><h4>Scale-up · 3 to 6 months</h4><p class="w">50,000 outlets, 5 languages</p><ul>
-      <li>Recommendation model trained on pilot outcomes</li><li>Approved schemes from a central scheme engine</li>
+      <li>Demand rates and lead times fitted per outlet from DMS data; Poisson replaced by a negative binomial where demand is overdispersed</li><li>Early warning on weekly orders: rolling variance and autocorrelation with Kendall trend</li>
       <li>WhatsApp order confirmation and invoice</li><li>Sales officer app for escalations and complaints</li>
       <li>Weekly transcript review to add new phrases</li></ul></div>
     <div class="phase" style="border-top-color:var(--ink)"><h4>Production · 6 to 12 months</h4><p class="w">5 lakh outlets a day, 10+ languages</p><ul>
       <li>Autoscaling, multi-region, 99.9% uptime</li><li>Self-hosted speech models to cut cost per call</li>
-      <li>DPDP Act consent records, DND and TRAI compliance, PII masking</li><li>Lost-demand and insight feeds to supply and marketing</li>
+      <li>DPDP Act consent records, DND and TRAI compliance, PII masking</li><li>Retention visits from early warnings, measured against a hold-out group</li><li>Lost-demand and insight feeds to supply and marketing</li>
       <li>Monitoring: accuracy audits on sampled calls</li></ul></div>
   </div>
   <span class="pg">5 / 5</span>

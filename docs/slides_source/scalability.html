@@ -74,17 +74,18 @@ tr.pk td{background:var(--amber2);font-weight:700}
   <div class="grid" style="grid-template-columns:1.05fr 1fr;flex:1">
     <div class="grid" style="align-content:start;gap:14px">
       <table>
-        <tr><th>Calling window</th><th class="r">Share</th><th class="r">Calls</th><th class="r">Calls at once</th></tr>
-        <tr><td>10:00 to 12:00</td><td class="r">12%</td><td class="r">60,000</td><td class="r">1,250</td></tr>
-        <tr><td>12:00 to 14:00</td><td class="r">29%</td><td class="r">1,45,000</td><td class="r">3,021</td></tr>
-        <tr><td>15:00 to 17:00</td><td class="r">19%</td><td class="r">95,000</td><td class="r">1,979</td></tr>
-        <tr class="pk"><td>17:00 to 19:00 (peak)</td><td class="r">40%</td><td class="r">2,00,000</td><td class="r">4,167</td></tr>
+        <tr><th>Calling window</th><th class="r">Share</th><th class="r">Calls</th><th class="r">Load (Erlangs)</th><th class="r">AI channels</th></tr>
+        <tr><td>10:00 to 12:00</td><td class="r">12%</td><td class="r">60,000</td><td class="r">1,250</td><td class="r">1,313</td></tr>
+        <tr><td>12:00 to 14:00</td><td class="r">29%</td><td class="r">1,45,000</td><td class="r">3,021</td><td class="r">3,118</td></tr>
+        <tr><td>15:00 to 17:00</td><td class="r">19%</td><td class="r">95,000</td><td class="r">1,979</td><td class="r">2,058</td></tr>
+        <tr class="pk"><td>17:00 to 19:00 (peak)</td><td class="r">40%</td><td class="r">2,00,000</td><td class="r">4,167</td><td class="r">4,280</td></tr>
       </table>
-      <p class="note">Calls at once = calls in the window × 2.5 minutes ÷ 120 minutes. Adding 25% for ringing and retries gives about 5,200 lines at peak. Moving flexible calls (callbacks, low-priority outlets) out of the evening window brings the peak down to about 3,500.</p>
+      <div class="card" style="padding:12px 16px"><h3>Sizing with the Erlang C queue model</h3>
+        <p style="font-size:17px">Load A = calls per hour × 2.5 min ÷ 60. Channels N are the smallest with P(wait) = C(N, A) ≤ 5%, so a retailer who picks up never hears silence. The answer follows square-root staffing, N ≈ A + β√A with β ≈ 1.76: at this scale the safety margin is under 3% of load, not the 25% rule of thumb. One national pool instead of regional silos is what makes this true.</p></div>
       <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px">
-        <div class="card"><p class="big">12.5 L</p><p class="lbl">talk minutes a day</p></div>
-        <div class="card"><p class="big">~5,200</p><p class="lbl">telephone lines at peak, before smoothing</p></div>
-        <div class="card"><p class="big">5,000</p><p class="lbl">human telecallers needed for the same volume (at 100 calls a day each)</p></div>
+        <div class="card"><p class="big">4,280</p><p class="lbl">AI channels at peak (about 900 fewer than a 25% buffer)</p></div>
+        <div class="card"><p class="big">~3,860</p><p class="lbl">telephone lines incl. ringing, after moving flexible calls out of the evening peak</p></div>
+        <div class="card"><p class="big">5,000</p><p class="lbl">human telecallers for the same volume (100 calls a day each)</p></div>
       </div>
     </div>
     <div class="grid" style="align-content:start;gap:14px">

@@ -33,7 +33,7 @@ input[type=text],select{font:inherit;padding:8px 10px;border:1px solid var(--lin
 .ritem .n{font-weight:600}
 .ritem .m{color:var(--soft);font-size:12px}
 .badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;align-self:start;white-space:nowrap}
-.b-due{background:var(--okbg);color:var(--ok)}.b-not{background:#eef0f3;color:var(--soft)}.b-dnc{background:var(--badbg);color:var(--bad)}
+.b-due{background:var(--okbg);color:var(--ok)}.b-not{background:#eef0f3;color:var(--soft)}.b-dnc{background:var(--badbg);color:var(--bad)}.b-ret{background:var(--warnbg);color:var(--warn);margin-left:4px}
 #center{display:flex;flex-direction:column}
 #callhead{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
 #callhead .t{flex:1;min-width:0}
@@ -72,7 +72,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .ev{font-size:12.5px;padding:7px 9px;border-radius:7px;margin-bottom:6px;background:#f6f7f9}
 .ev b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .ev.order_placed{background:var(--okbg)}.ev.complaint,.ev.escalation_human,.ev.escalation_unclear,.ev.do_not_call{background:var(--badbg)}
-.ev.callback,.ev.backorder_followup,.ev.market_insight,.ev.discount_request,.ev.out_of_stock_demand{background:var(--warnbg)}
+.ev.retention_risk,.ev.callback,.ev.backorder_followup,.ev.market_insight,.ev.discount_request,.ev.out_of_stock_demand{background:var(--warnbg)}
 pre{background:#0f1726;color:#d6e2f0;padding:10px;border-radius:8px;font-size:11.5px;overflow:auto;max-height:320px;margin:0}
 .why{font-size:13px;padding:8px 10px;border-radius:8px;background:var(--brand2);color:var(--brand);margin-bottom:8px}
 .why.no{background:#eef0f3;color:var(--soft)}
@@ -91,7 +91,7 @@ pre{background:#0f1726;color:#d6e2f0;padding:10px;border-radius:8px;font-size:11
     <div class="top">
       <h2>Today's call plan</h2>
       <input id="q" type="text" placeholder="Search name, city, language or ID" aria-label="Search retailers">
-      <div class="muted">Sorted by the value of products due for reorder. Do-not-call retailers are blocked.</div>
+      <div class="muted">Sorted by expected lost sales if not called today (Poisson stockout model). Do-not-call retailers are blocked.</div>
     </div>
     <div id="rlist" role="list"></div>
   </section>
@@ -162,8 +162,8 @@ async function init(){
 function renderList(){
   const q = $("#q").value.toLowerCase();
   $("#rlist").innerHTML = RET.filter(r => !q || [r.retailer_id, r.name, r.city, r.language].join(" ").toLowerCase().includes(q)).map(r => {
-    const b = r.do_not_call ? '<span class="badge b-dnc">Do not call</span>' : r.eligible ? `<span class="badge b-due">Due · ${inr(r.score)}</span>` : '<span class="badge b-not">Not due</span>';
-    return `<div class="ritem ${sel === r.retailer_id ? "sel" : ""}" data-id="${r.retailer_id}" role="listitem"><span class="n">${esc(r.name)}</span>${b}<span class="m">${r.retailer_id} · ${esc(r.city)} · ${esc(r.language)} · ${esc(r.window)}</span></div>`;
+    const b = r.do_not_call ? '<span class="badge b-dnc">Do not call</span>' : r.eligible ? `<span class="badge b-due" title="Expected lost sales if not called today">${inr(r.score)} at risk</span>` : '<span class="badge b-not">Not due</span>';
+    return `<div class="ritem ${sel === r.retailer_id ? "sel" : ""}" data-id="${r.retailer_id}" role="listitem"><span class="n">${esc(r.name)}</span>${b}${r.at_risk ? '<span class="badge b-ret" title="Early warning: orders falling">Drifting</span>' : ""}<span class="m">${r.retailer_id} · ${esc(r.city)} · ${esc(r.language)} · ${esc(r.window)}</span></div>`;
   }).join("");
 }
 $("#q").oninput = renderList;
@@ -181,9 +181,10 @@ async function pick(id){
    <div class="kv"><span>Segment</span><span>${esc(c.segment)}</span><span>Calling window</span><span>${esc(c.calling_window)}</span>
    <span>Preferred brands</span><span>${esc(c.preferred_brands.join(", "))}</span><span>Buys every</span><span>${c.purchase_frequency_days} days</span>
    <span>Typical order</span><span>${inr(c.typical_order_value)}</span><span>Cross-sell signal</span><span>${esc(c.cross_sell)}</span>
-   <span>Do not call</span><span>${c.do_not_call ? "Yes" : "No"}</span></div>
+   <span>Do not call</span><span>${c.do_not_call ? "Yes" : "No"}</span>
+   <span>Early warning</span><span>${c.priority.at_risk ? "Drifting: sales visit" : "Stable"} (drift ${c.priority.drift_score})</span></div>
    ${c.recommendations.length ? `<div style="margin-top:10px" class="muted">Planned suggestions</div><table><tr><th>Product</th><th class="n">Last</th><th class="n">Suggest</th><th class="n">Stock</th></tr>${c.recommendations.map(r => `<tr><td>${esc(r.product)}</td><td class="n">${r.last_qty}</td><td class="n"><b>${r.suggested_qty}</b></td><td class="n">${r.stock}</td></tr>`).join("")}</table>` : ""}`;
-  $("#hist").innerHTML = `<table><tr><th>Product</th><th class="n">Last</th><th class="n">Avg/mo</th><th class="n">Days</th><th class="n">Stock</th></tr>${c.history.map(h => `<tr><td>${esc(h.product)}</td><td class="n">${h.last_qty}</td><td class="n">${h.avg_monthly}</td><td class="n">${h.days_since}</td><td class="n" style="color:${h.stock === 0 ? "var(--bad)" : h.stock_status === "Low stock" ? "var(--warn)" : "inherit"}">${h.stock}</td></tr>`).join("")}</table>`;
+  $("#hist").innerHTML = `<table><tr><th>Product</th><th class="n">Last</th><th class="n">Avg/mo</th><th class="n">Days</th><th class="n" title="P(runs out before a delivery ordered today arrives)">Risk</th><th class="n">Stock</th></tr>${c.history.map(h => `<tr><td>${esc(h.product)}</td><td class="n">${h.last_qty}</td><td class="n">${h.avg_monthly}</td><td class="n">${h.days_since}</td><td class="n" style="color:${h.stockout_risk >= 0.5 ? "var(--bad)" : "inherit"}">${Math.round(h.stockout_risk*100)}%</td><td class="n" style="color:${h.stock === 0 ? "var(--bad)" : h.stock_status === "Low stock" ? "var(--warn)" : "inherit"}">${h.stock}</td></tr>`).join("")}</table>`;
   $("#chat").innerHTML = '<div class="empty">Press <b>Start call</b>. The agent speaks first.</div>';
   ["#cart", "#events", "#order"].forEach(s => $(s).innerHTML = '<span class="muted">' + ({"#cart":"Empty.","#events":"None yet.","#order":"Created only after the retailer confirms."})[s] + "</span>");
 }

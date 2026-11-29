@@ -15,11 +15,12 @@ python server.py
 
 Open **http://localhost:8000**, pick a retailer from the call plan, press **Start call** and talk using the mic, or type. Hindi retailers work best for the demo, for example R003 Friends Provisions.
 
-Run the automated tests (19 workbook scenarios + 6 surprise scenarios + 2 extra):
+Run the automated tests (19 workbook scenarios + 6 surprise scenarios + 4 model and safety checks):
 
 ```bash
 python scripts/run_scenarios.py      # writes outputs/scenario_report.md
 python scripts/plan_calls.py         # writes outputs/call_plan.csv
+python scripts/ews_demo.py           # early warning simulation, docs/ews_chart.png (needs numpy, matplotlib)
 ```
 
 ## Regional languages (optional)
@@ -46,7 +47,7 @@ On Windows use `set LLM_PROVIDER=gemini` and so on.
 | Language model | Optional: translates regional languages in and out | Same role, plus a fine-tuned small model for intent fallback |
 | Conversation logic | `agent/dialogue.py` state machine | Same, as a stateless service with Redis session state |
 | Understanding | `agent/nlu.py` rules: products, pack sizes, quantities, intents | Rules + LLM fallback for unseen phrasing |
-| Recommendations | `agent/logic.py` rules on purchase history | Rules first, then a learned model per outlet cluster |
+| Recommendations | `agent/logic.py` + `agent/models.py`: Poisson stockout risk, newsvendor quantity, early warning | Same models with rates and lead times fitted per outlet from DMS data |
 | Data | Excel workbook (`agent/data.py`) | DMS / SFA APIs, nightly stock and history sync |
 | Order output | JSON + CSV in `outputs/`, mock OMS endpoint `/api/oms/orders` | Distributor DMS API with idempotent order IDs |
 
@@ -54,11 +55,15 @@ On Windows use `set LLM_PROVIDER=gemini` and so on.
 
 ### Business logic
 
-- **When to call:** a product is due when days since its last order reach 80% of the retailer's buying cycle. Retailers are ranked by the value of products due, called inside their preferred window, and never called if flagged do-not-call.
-- **What to recommend:** due products that are in stock at the retailer's own distributor, ranked by expected value, with a boost for preferred brands. At most three in the opening.
-- **How much:** average of the last order and one buying cycle's usual quantity (average monthly quantity x cycle / 30), capped at available stock.
+Every rule comes from a model in `agent/models.py` (standard library only).
+
+- **When to call: stockout risk.** Demand for each product at an outlet is a Poisson process with rate λ = average monthly quantity / 30 per day. The shelf was filled with `last_qty` units `t` days ago and an order placed today arrives after L = 2 days, so P(stockout) = P(D(t + L) ≥ last_qty) = 1 − F(last_qty − 1; λ(t + L)). A product is due when this is at least 0.5. Retailers are ranked by expected lost sales, Σ price × E[(D(t + L) − last_qty)⁺], and called inside their preferred window. Do-not-call numbers are never dialled.
+- **How much: newsvendor.** Order up to the smallest S with F(S; λ(R + L)) ≥ c_u / (c_u + c_o), where R is the buying cycle, c_u the retailer margin lost per unit short (20% of price) and c_o the cost of holding a unit for one cycle (30% a year). Subtract the expected shelf stock, max(0, last_qty − λt), and cap at distributor stock.
+- **What to recommend:** up to three due products in stock at the retailer's own distributor, ranked by expected lost sales, with a boost for preferred brands.
 - **When to cross-sell:** once per call, after the retailer says they are done, only if the data shows a cross-sell signal and the product is in stock. A "no" is accepted immediately.
 - **When to escalate:** retailer asks for a person, complains, two unclear turns in a row, or the order is above 3x their typical value (flagged for review). Discount requests are never promised; they are logged for the sales team.
+- **Who needs a visit: early warning.** A retailer drifting to a competitor behaves like a system approaching a fold bifurcation: before the switch it recovers more slowly from shocks (critical slowing down), so order variance and lag-1 autocorrelation rise. `ews_indicators` computes both with their Kendall trend for weekly order series; `scripts/ews_demo.py` shows the effect on a simulated outlet (alarm 44 days before the switch). The workbook only has last, previous and average quantities, so the prototype uses a drift score (value-weighted share of products whose last order is below both the previous and the average). Drift ≥ 0.25 raises a sales visit task at the start of the call; 8 of 100 retailers are flagged.
+- **Line sizing at scale: Erlang C.** `lines_needed` sizes call channels so fewer than 5% of answered calls wait: 4,280 channels for the 2 lakh calls in the evening peak (see the scalability deck).
 
 ### Safety rules built in
 
@@ -75,7 +80,7 @@ On Windows use `set LLM_PROVIDER=gemini` and so on.
 |---|---|
 | `outputs/orders/ORD-*.json` | One structured order per confirmed call |
 | `outputs/order_lines.csv` | Order lines in a flat format any DMS can import |
-| `outputs/tasks_and_events.csv` | Callbacks, escalations, complaints, do-not-call, insights, back-orders, lost demand |
+| `outputs/tasks_and_events.csv` | Callbacks, escalations, complaints, do-not-call, insights, back-orders, lost demand, early-warning visits |
 | `outputs/transcripts/CALL-*.json` | Full transcript and final state of each call |
 | `outputs/call_plan.csv` | Today's prioritised call list with the opening pitch |
 | `outputs/scenario_report.md` | Pass/fail report with full transcripts for every test scenario |
@@ -90,6 +95,7 @@ agent/text.py          Hindi / Hinglish / English normalisation, number words
 agent/catalog.py       product and pack-size matching
 agent/nlu.py           intents, items, quantities
 agent/logic.py         call priority, recommendations, cross-sell, escalation rules
+agent/models.py        Poisson stockout risk, newsvendor, early warning signals, Erlang C
 agent/dialogue.py      the call state machine
 agent/responses.py     what the agent says, in Hinglish and English
 agent/llm.py           optional translation layer (Gemini or OpenAI-compatible)

@@ -15,7 +15,8 @@ from datetime import datetime, timedelta
 from . import llm, oms
 from .catalog import FAMILIES, Catalog
 from .data import DataStore
-from .logic import (MAX_MISUNDERSTANDINGS, alternative_for, cross_sell, is_high_value, recommendations)
+from .logic import (MAX_MISUNDERSTANDINGS, alternative_for, cross_sell, is_high_value, recommendations,
+                    retention_flag)
 from .nlu import ItemReq, has_any, parse, SAME_AS_LAST
 from .responses import NATIVE_HELLO, SPEECH_CODES, say
 from .text import detect_language, has_other_indic_script, normalise
@@ -89,7 +90,8 @@ class Call:
 
     def _event(self, etype: str, details: str = "", due_at: str = "") -> dict:
         prefix = {"complaint": "CMP", "callback": "CBK", "escalation_human": "ESC", "escalation_unclear": "ESC",
-                  "do_not_call": "DNC", "market_insight": "INS", "backorder_followup": "BKO"}.get(etype, "EVT")
+                  "do_not_call": "DNC", "market_insight": "INS", "backorder_followup": "BKO",
+                  "retention_risk": "RET"}.get(etype, "EVT")
         ev = {"id": _id(prefix), "created_at": oms.now_iso(), "type": etype, "retailer_id": self.r.rid,
               "call_id": self.call_id, "due_at": due_at, "details": details}
         self.events.append(ev)
@@ -152,12 +154,21 @@ class Call:
                         "reply_source": "", "voice_lang": "en-IN", "system": True})
             return out
         if self.native and not self.use_native:
+            self._early_warning()
             text = say("greet_native", "en", hello=NATIVE_HELLO.get(self.native, "Hello"), store=self.r.name)
             self.transcript.append({"speaker": "agent", "text": text, "time": oms.now_iso()})
             out = self.snapshot()
             out.update({"reply": text, "reply_source": text, "voice_lang": "en-IN"})
             return out
+        self._early_warning()
         return self._reply([self._t("greet", store=self.r.name)])
+
+    def _early_warning(self):
+        """Critical-slowing-down style signal: orders falling across products. A person visits."""
+        ret = retention_flag(self.r, self.ds)
+        if ret["at_risk"]:
+            self._event("retention_risk", f"Drift score {ret['drift_score']:.2f}: last orders below previous and "
+                        "average on a large share of value. Sales rep visit before the next cycle.")
 
     def _pitch(self) -> list[str]:
         self.state = "pitch"

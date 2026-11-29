@@ -27,7 +27,10 @@ def main():
         rows.append({
             "retailer_id": r.rid, "retailer_name": r.name, "city": r.city, "language": r.language,
             "distributor_id": r.distributor, "call_window": r.calling_window, "call_today": "Yes" if pri["eligible"] else "No",
-            "priority_score": pri["score"], "products_due": pri.get("due_skus", 0), "reason": pri["reason"],
+            "priority_score": pri["score"], "products_due": pri.get("due_skus", 0),
+            "max_stockout_risk": pri.get("max_risk", 0), "sales_at_risk_inr": pri.get("lost_value", 0),
+            "drift_score": pri.get("drift_score", 0), "sales_visit": "Yes" if pri.get("at_risk") else "No",
+            "reason": pri["reason"],
             "opening_pitch": "; ".join(f"{cat.say(s.sku)} x {s.qty}" for s in recs),
             "cross_sell_signal": r.cross_sell,
         })
@@ -42,6 +45,7 @@ def main():
     for win in sorted({r["call_window"] for r in yes}):
         n = sum(r["call_window"] == win for r in yes)
         print(f"  {win}: {n} calls")
+    print(f"Early warning: {sum(r['sales_visit'] == 'Yes' for r in rows)} retailers flagged for a sales visit")
 
 
 if __name__ == "__main__":
