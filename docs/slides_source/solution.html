@@ -1,0 +1,224 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14202b;--soft:#566270;--line:#dde3e8;--teal:#0f5c4c;--teal2:#e5f1ee;--teal3:#9cc9bd;--amber:#b7791f;--amber2:#fdf3e1;--red:#b42318;--red2:#fdecea;--paper:#f7f8f6;--card:#fff}
+body{font-family:"Inter",Arial,sans-serif;color:var(--ink)}
+.s{width:1600px;height:900px;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;padding:46px 60px 40px;display:flex;flex-direction:column}
+.s:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+.eb{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+h1{font-family:"Inter Display","Inter",sans-serif;font-weight:600;font-size:44px;line-height:1.08;margin-top:6px;letter-spacing:-.01em}
+.tag{font-size:14px;color:var(--soft);text-align:right;line-height:1.5}
+.pg{position:absolute;bottom:16px;right:30px;font-size:13px;color:var(--soft)}
+.foot{position:absolute;bottom:16px;left:60px;font-size:13px;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.card p,.card li{font-size:16px;line-height:1.45}
+.card ul{padding-left:18px}.card li{margin-bottom:4px}
+.grid{display:grid;gap:16px}
+.card .big{font-family:"Inter Display";font-weight:300;font-size:54px;line-height:1;color:var(--teal)}
+.card .lbl{font-size:15.5px;color:var(--soft);margin-top:8px;line-height:1.4}
+.lbl{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}
+.flow{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:var(--card);border:1px solid var(--line);padding:12px 12px;position:relative;margin-right:18px;border-radius:8px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:11px solid var(--teal3);transform:translateY(-50%)}
+.step:last-child{margin-right:0}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block}
+.step .n{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.08em}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:16px;line-height:1.5}
+.chat p{margin-bottom:6px}.chat .a{color:var(--teal);font-weight:700}.chat .r{color:var(--amber);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th{font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{font-size:17px;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+td.c{text-align:center}
+.ok{color:#0f7a43;font-weight:700}
+.layer{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.layer>div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.layer .h{background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.layer .n{font-weight:700;background:var(--teal2);color:var(--teal)}
+.layer .hl{background:#fbfcfb}
+.rule{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:8px;padding:14px 20px}
+.rule .q{font-weight:700;font-size:23px;color:var(--teal);font-family:"Inter Display"}
+.rule p{font-size:18.5px;line-height:1.5}
+.formula{font-family:"DejaVu Sans Mono",monospace;font-size:15.5px;background:var(--teal2);color:var(--ink);padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;line-height:1.5;background:#10202a;color:#d8e6e2;padding:14px;border-radius:8px;white-space:pre}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--teal2);color:var(--teal);margin:0 4px 4px 0}
+.pill.a{background:var(--amber2);color:var(--amber)}.pill.r{background:var(--red2);color:var(--red)}
+.phase{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:14px 16px}
+.phase h4{font-size:22px;margin-bottom:4px;font-family:"Inter Display"}.phase .w{font-size:15.5px;color:var(--soft);margin-bottom:12px}
+.phase li{font-size:18px;line-height:1.45;margin-bottom:7px}.phase ul{padding-left:18px}
+.note{font-size:12.5px;color:var(--soft);line-height:1.4}
+</style></head><body>
+
+<!-- 1 SOLUTION -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Marico x IIT Madras · AI General Trade telecalling</p><h1>Asha: an AI sales caller that takes real orders</h1></div>
+    <div class="tag">Pranay Saha · M.Tech, IIT Madras<br>Working prototype + 27 tested scenarios</div>
+  </div>
+  <div class="flow" style="margin-bottom:18px">
+    <div class="step"><span class="n">01 PLAN</span><b>Who to call today</b><span>Retailers ranked by value of products due for reorder, in their calling window. Do-not-call blocked.</span></div>
+    <div class="step"><span class="n">02 VERIFY</span><b>Confirm the shop</b><span>No purchase history is shared until the person confirms the store.</span></div>
+    <div class="step"><span class="n">03 PITCH</span><b>Personal reorder</b><span>Last order and a suggested quantity for up to 3 due, in-stock products.</span></div>
+    <div class="step"><span class="n">04 CAPTURE</span><b>Natural ordering</b><span>Hinglish, pack sizes, dozens, boxes, litres, changes midway, corrections.</span></div>
+    <div class="step"><span class="n">05 VALIDATE</span><b>Stock and SKU</b><span>Checks the retailer's own distributor; caps at stock, offers alternatives.</span></div>
+    <div class="step"><span class="n">06 CONFIRM</span><b>Read back, then yes</b><span>Full order and value read back; explicit yes before anything is created.</span></div>
+    <div class="step"><span class="n">07 POST</span><b>Order to OMS</b><span>Structured order to the distributor system; tasks for callbacks and escalations.</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;flex:1">
+    <div class="chat">
+      <p style="font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:8px">Real transcript from the prototype · retailer R004, Indore</p>
+      <p><span class="a">Asha:</span> Namaste Anand ji! Main Asha, Marico ki AI sales assistant bol rahi hoon. Kya meri baat Anand Traders se ho rahi hai?</p>
+      <p><span class="r">Retailer:</span> Haan boliye. Nihar bhi bhejna.</p>
+      <p><span class="a">Asha:</span> Pichhli baar aapne Nihar Naturals 200 ml ke 5 pieces aur 500 ml ke 4 pieces liye the. Is baar kitne bhejun?</p>
+      <p><span class="r">Retailer:</span> 200 ml ke 5 aur 500 ml ke 4.</p>
+      <p><span class="a">Asha:</span> Theek hai, note kar liye. Aur kuch chahiye?</p>
+      <p><span class="r">Retailer:</span> Bas.</p>
+      <p><span class="a">Asha:</span> Ek chhota suggestion: Set Wet Hair Gel 250 g aapke baaki products ke saath achha jaata hai. Trial ke liye 3 pieces rakhna chahenge?</p>
+      <p><span class="r">Retailer:</span> Nahi.</p>
+      <p><span class="a">Asha:</span> Koi baat nahi. Main order confirm kar leti hoon: Nihar Naturals 200 ml ke 5 pieces aur 500 ml ke 4 pieces. Kul 972 rupaye. Kya main order place kar doon?</p>
+      <p style="margin-bottom:0"><span class="r">Retailer:</span> Haan. <span class="a">→ Order 1598 created and accepted by the mock OMS</span></p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;align-content:start">
+      <div class="card"><p class="big">27 / 27</p><p class="lbl">test scenarios pass: all 19 in the workbook, the 6 surprise scenarios and 2 safety checks</p></div>
+      <div class="card"><p class="big">Voice</p><p class="lbl">two-way voice in the browser: speak Hindi, Hinglish or English; hands-free turn taking</p></div>
+      <div class="card"><p class="big">10</p><p class="lbl">languages: Hindi and English offline; 8 more through an optional language model layer</p></div>
+      <div class="card"><p class="big">0</p><p class="lbl">guesses: vague quantities, unknown box sizes and unclear speech are always clarified</p></div>
+      <div class="card" style="grid-column:1/3;background:var(--teal);border-color:var(--teal);color:#fff"><p style="font-size:18px;line-height:1.45"><b>Design principle:</b> rules decide money, stock and SKUs; the language model only handles language. Every order is traceable to a data point, a rule and a confirmed "yes".</p></div>
+    </div>
+  </div>
+  <span class="pg">1 / 5</span>
+</section>
+
+<!-- 2 ARCHITECTURE -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Solution architecture and technology stack</p><h1>Language at the edges, deterministic logic at the core</h1></div>
+    <div class="tag">Prototype runs on one laptop:<br>Python + browser, no paid services needed</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.55fr 1fr;flex:1">
+    <div class="layer">
+      <div class="h">Layer</div><div class="h">Prototype (built)</div><div class="h">Production (Marico scale)</div>
+      <div class="n">Telephony</div><div>Simulated call in the browser</div><div class="hl">Cloud telephony / SIP trunks, consent-based dialler, call recording</div>
+      <div class="n">Speech to text</div><div>Browser Web Speech API (hi-IN, en-IN, ta-IN and others), confidence score per turn</div><div class="hl">Streaming Indic ASR tuned on FMCG vocabulary (brand names, pack sizes)</div>
+      <div class="n">Text to speech</div><div>Browser speech synthesis, Indian English voice</div><div class="hl">Natural Indic voices, under 500 ms latency, regional personas</div>
+      <div class="n">Language model</div><div>Optional (Gemini or OpenAI-compatible): translates 8 regional languages in and out</div><div class="hl">Same role; self-hosted translation for cost; LLM fallback for unseen phrasing</div>
+      <div class="n">Understanding</div><div>Rules: Devanagari and Hinglish normalisation, number words, pack sizes, dozens, boxes, litres, 15 intents</div><div class="hl">Rules + small intent model trained on call transcripts</div>
+      <div class="n">Conversation</div><div>State machine: verify, pitch, order, cross-sell, confirm, close; one pending clarification at a time</div><div class="hl">Same engine as a stateless service, session state in Redis</div>
+      <div class="n">Decisions</div><div>Call planner, recommender, stock validator, alternatives, escalation rules</div><div class="hl">Rules + uplift model per outlet cluster; scheme engine for approved offers</div>
+      <div class="n">Data and output</div><div>Excel workbook in; order JSON/CSV, tasks CSV, transcripts out; mock OMS API</div><div class="hl">DMS / SFA / CRM APIs, event stream to data lake, dashboards</div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>Key integrations</h3><ul>
+        <li><b>Retailer master:</b> language, window, distributor mapping, do-not-call</li>
+        <li><b>Purchase history:</b> last, previous and average quantities per SKU</li>
+        <li><b>Distributor inventory:</b> live stock checked on every line, at the retailer's own distributor</li>
+        <li><b>Order management:</b> confirmed order posted as JSON; acknowledgement stored</li>
+        <li><b>Sales team CRM:</b> callbacks, complaints, escalations, insights as tasks with due times</li></ul></div>
+      <div class="card"><h3>Why this split</h3><p>A language model can mishear "15" as "50" or invent a discount. Keeping SKUs, quantities, stock and prices in tested rules makes orders auditable and safe, while the model makes the agent multilingual.</p></div>
+      <div class="card"><h3>Code</h3><p style="font-size:15px">Python 3, standard library server, one dependency (openpyxl). 10 small modules; scenario test runner; call planner.</p></div>
+    </div>
+  </div>
+  <span class="pg">2 / 5</span>
+</section>
+
+<!-- 3 BUSINESS LOGIC -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Business logic</p><h1>Five decisions, each with a clear rule</h1></div>
+    <div class="tag">Example numbers: R003 Friends Provisions, Delhi<br>buys every 12 days, distributor D001</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr;gap:12px;flex:1;grid-auto-rows:1fr">
+    <div class="rule"><span class="q">When to call</span><p>A product is <b>due</b> when days since its last order reach 80% of the retailer's buying cycle. Retailers are ranked by the expected value of due, in-stock products and called inside their preferred window. Do-not-call numbers are never dialled.<br><span class="formula">due if days_since ≥ 0.8 × cycle · priority = Σ avg_monthly × cycle/30 × price</span> &nbsp;R003: 9 products due, about Rs 6,944.</p></div>
+    <div class="rule"><span class="q">What to recommend</span><p>Up to 3 due products that are in stock at the retailer's own distributor, ranked by expected value, with a 25% boost for brands the retailer prefers. Out-of-stock items are never pitched.</p></div>
+    <div class="rule"><span class="q">How much</span><p>The average of the last order and one buying cycle of usual demand, never above available stock. Retailers can accept the suggestion, say "same as last time", or give their own number.<br><span class="formula">qty = round((last_qty + avg_monthly × cycle/30) / 2), capped at stock</span> &nbsp;R003, Saffola Oats 1 kg: last 7 → suggests 6.</p></div>
+    <div class="rule"><span class="q">When to cross-sell</span><p>Once per call, only after the retailer says they are done, only when the data shows a signal (77% of retailers have one: trade-up, Saffola Gold replenishment, Livon / Set Wet, Saffola Oats) and the product is in stock. One "no" ends it.</p></div>
+    <div class="rule"><span class="q">When to escalate</span><p>Immediately when the retailer asks for a person or complains; after 2 unclear turns in a row; orders above 3× the retailer's typical value are flagged for review. Discount requests are never promised; they go to the sales team as a logged request.</p></div>
+  </div>
+  <span class="pg">3 / 5</span>
+</section>
+
+<!-- 4 RELIABILITY + OUTPUT -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Exception handling and structured output</p><h1>Tested on every scenario, including the surprises</h1></div>
+    <div class="tag">Automated runner: scripts/run_scenarios.py<br>full transcripts in outputs/scenario_report.md</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;flex:1">
+    <div>
+      <table>
+        <tr><th>Situation</th><th>What the agent does</th><th class="c">Result</th></tr>
+        <tr><td>Hindi to English mid-call</td><td>Detects language per turn, switches, keeps the cart</td><td class="c ok">Pass</td></tr>
+        <tr><td>Out-of-stock product</td><td>Says so, offers closest in-stock item once, logs lost demand</td><td class="c ok">Pass</td></tr>
+        <tr><td>More than stock</td><td>Offers available units, creates a back-order follow-up</td><td class="c ok">Pass</td></tr>
+        <tr><td>"10 box" instead of pieces</td><td>Asks pieces per box; never guesses the conversion</td><td class="c ok">Pass</td></tr>
+        <tr><td>Quantity changed midway</td><td>"10 nahi 15 kar do" updates the same line</td><td class="c ok">Pass</td></tr>
+        <tr><td>Correction at read-back</td><td>Applies it and repeats the full summary</td><td class="c ok">Pass</td></tr>
+        <tr><td>"Parachute small bottle"</td><td>Asks which pack, mentions the usual one</td><td class="c ok">Pass</td></tr>
+        <tr><td>"Thoda zyada" / unclear speech</td><td>Asks for an exact number / to repeat</td><td class="c ok">Pass</td></tr>
+        <tr><td>Complaint about last order</td><td>Apologises, logs ticket, then offers to continue</td><td class="c ok">Pass</td></tr>
+        <tr><td>Busy, refuses, wants callback</td><td>Parses time ("kal subah"), schedules callback</td><td class="c ok">Pass</td></tr>
+        <tr><td>Asks for a person / discount</td><td>Escalation ticket / no promise, request logged</td><td class="c ok">Pass</td></tr>
+        <tr><td>Wrong number / do not call</td><td>Shares nothing, apologises / flags DNC and ends</td><td class="c ok">Pass</td></tr>
+      </table>
+    </div>
+    <div class="grid" style="align-content:start;gap:12px">
+      <pre>{
+  "order_id": "ORD-261129-1598",
+  "channel": "AI_TELECALL",
+  "retailer_id": "R004",
+  "distributor_id": "D001",
+  "lines": [
+    {"sku_id": "P017", "pack_size": "200 ml",
+     "quantity_units": 5, "unit_price_inr": 76,
+     "line_value_inr": 380},
+    {"sku_id": "P018", "pack_size": "500 ml",
+     "quantity_units": 4, "unit_price_inr": 148,
+     "line_value_inr": 592}
+  ],
+  "order_value_inr": 972,
+  "confirmation_status": "CONFIRMED_BY_RETAILER",
+  "confirmation_utterance": "haan",
+  "review_flag": null,
+  "pricing_basis": "Distributor_Billing_Price_INR"
+}</pre>
+      <div class="card"><h3>Other outputs, every call</h3><p style="font-size:15px"><span class="pill">order_lines.csv</span><span class="pill a">callback</span><span class="pill a">back-order</span><span class="pill a">lost demand</span><span class="pill a">market insight</span><span class="pill r">complaint</span><span class="pill r">escalation</span><span class="pill r">do-not-call</span><span class="pill">transcript</span></p></div>
+    </div>
+  </div>
+  <span class="pg">4 / 5</span>
+</section>
+
+<!-- 5 IMPACT + ROADMAP -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Business impact and roadmap to production</p><h1>From a telecalling cost to a sales channel</h1></div>
+    <div class="tag">Impact figures are planning assumptions<br>to be validated against a control group in the pilot</div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px">
+    <div class="card"><h3>Engagement</h3><p style="font-size:16.5px">Every due outlet called in its own window and language; callbacks never forgotten.</p></div>
+    <div class="card"><h3>Productivity</h3><p style="font-size:16.5px">Calls run in parallel: no cap of about 100 calls per telecaller per day.</p></div>
+    <div class="card"><h3>Conversion</h3><p style="font-size:16.5px">Calls timed to the buying cycle, with the retailer's own last order as the opening.</p></div>
+    <div class="card"><h3>Order value</h3><p style="font-size:16.5px">Cycle-based quantities plus one cross-sell; 77% of outlets carry a signal.</p></div>
+    <div class="card"><h3>Assortment</h3><p style="font-size:16.5px">Outlets buy 10 of 20 SKUs: trials of the missing 10 grow distribution.</p></div>
+    <div class="card"><h3>Cost per order</h3><p style="font-size:16.5px">About Rs 2 to 3 per AI call vs about Rs 10 per human call (assumption).</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px;flex:1">
+    <div class="phase"><h4>Pilot · 0 to 3 months</h4><p class="w">1,000 outlets, 2 Hindi cities, A/B vs human telecallers</p><ul>
+      <li>Cloud telephony with retailer opt-in through distributors</li><li>Streaming Indic ASR and TTS, latency under 1 second</li>
+      <li>Live DMS stock and order APIs</li><li>Human review of every order for the first 2 weeks</li>
+      <li>KPIs: connect rate, conversion, order value, accuracy, opt-out rate</li></ul></div>
+    <div class="phase" style="border-top-color:var(--amber)"><h4>Scale-up · 3 to 6 months</h4><p class="w">50,000 outlets, 5 languages</p><ul>
+      <li>Recommendation model trained on pilot outcomes</li><li>Approved schemes from a central scheme engine</li>
+      <li>WhatsApp order confirmation and invoice</li><li>Sales officer app for escalations and complaints</li>
+      <li>Weekly transcript review to add new phrases</li></ul></div>
+    <div class="phase" style="border-top-color:var(--ink)"><h4>Production · 6 to 12 months</h4><p class="w">5 lakh outlets a day, 10+ languages</p><ul>
+      <li>Autoscaling, multi-region, 99.9% uptime</li><li>Self-hosted speech models to cut cost per call</li>
+      <li>DPDP Act consent records, DND and TRAI compliance, PII masking</li><li>Lost-demand and insight feeds to supply and marketing</li>
+      <li>Monitoring: accuracy audits on sampled calls</li></ul></div>
+  </div>
+  <span class="pg">5 / 5</span>
+</section>
+</body></html>

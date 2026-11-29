@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+outputs/orders/
+outputs/transcripts/
+outputs/order_lines.csv
+outputs/tasks_and_events.csv
+.env

@@ -1,0 +1,43 @@
+{
+  "order_id": "ORD-261129-1975",
+  "created_at": "2026-11-29T17:10:51",
+  "channel": "AI_TELECALL",
+  "call_id": "CALL-261129-3808",
+  "retailer_id": "R004",
+  "retailer_name": "Anand Traders",
+  "city": "Indore",
+  "distributor_id": "D001",
+  "language": "Hindi",
+  "lines": [
+    {
+      "sku_id": "P017",
+      "brand": "Nihar",
+      "product": "Nihar Naturals Coconut Oil",
+      "pack_size": "200 ml",
+      "selling_unit": "piece",
+      "quantity_units": 5,
+      "unit_price_inr": 76.0,
+      "line_value_inr": 380.0,
+      "mrp_inr": 95.0,
+      "stock_before_order": 26
+    },
+    {
+      "sku_id": "P018",
+      "brand": "Nihar",
+      "product": "Nihar Naturals Coconut Oil",
+      "pack_size": "500 ml",
+      "selling_unit": "piece",
+      "quantity_units": 4,
+      "unit_price_inr": 148.0,
+      "line_value_inr": 592.0,
+      "mrp_inr": 185.0,
+      "stock_before_order": 77
+    }
+  ],
+  "order_value_inr": 972.0,
+  "currency": "INR",
+  "confirmation_status": "CONFIRMED_BY_RETAILER",
+  "confirmation_utterance": "haan",
+  "review_flag": null,
+  "pricing_basis": "Distributor_Billing_Price_INR"
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14202b;--soft:#566270;--line:#dde3e8;--teal:#0f5c4c;--teal2:#e5f1ee;--teal3:#9cc9bd;--amber:#b7791f;--amber2:#fdf3e1;--paper:#f7f8f6;--card:#fff}
+body{font-family:"Inter",Arial,sans-serif;color:var(--ink)}
+.s{width:1600px;height:900px;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;padding:46px 60px 40px;display:flex;flex-direction:column}
+.s:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.eb{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+h1{font-family:"Inter Display","Inter",sans-serif;font-weight:600;font-size:44px;line-height:1.08;margin-top:6px;letter-spacing:-.01em}
+.tag{font-size:14px;color:var(--soft);text-align:right;line-height:1.5}
+.pg{position:absolute;bottom:16px;right:30px;font-size:13px;color:var(--soft)}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.card p,.card li{font-size:19px;line-height:1.5}
+.card ul{padding-left:18px}.card li{margin-bottom:5px}
+.wave{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.wave .k{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+.wave .v{font-family:"Inter Display";font-weight:300;font-size:60px;line-height:1;color:var(--ink)}
+.wave .u{font-size:17px;color:var(--soft)}
+.wave ul{padding-left:20px;margin-top:6px}.wave li{font-size:19px;line-height:1.45;margin-bottom:10px}
+.wave .gate{margin-top:auto;font-size:16px;background:var(--teal2);color:var(--teal);padding:8px 10px;border-radius:6px;line-height:1.4}
+.bar{height:16px;border-radius:8px;background:var(--teal);margin-top:2px}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:left;border-bottom:2px solid var(--ink);padding:7px 8px}
+td{font-size:17px;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+td.r{text-align:right}
+tr.pk td{background:var(--amber2);font-weight:700}
+.card .big{font-family:"Inter Display";font-weight:300;font-size:52px;line-height:1;color:var(--teal)}
+.card .lbl{font-size:15.5px;color:var(--soft);margin-top:8px;line-height:1.4}
+.arch{display:flex;flex-direction:column;gap:8px}
+.arch .row{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center}
+.arch .row b{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.arch .boxes{display:flex;gap:8px;flex-wrap:wrap}
+.arch .bx{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:8px 12px;font-size:15px}
+.arch .bx.a{border-left-color:var(--amber)}.arch .bx.d{border-left-color:var(--ink)}
+.note{font-size:15px;color:var(--soft);line-height:1.5}
+.lang{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;font-size:19px;margin-bottom:16px}
+.lang .b{height:20px;border-radius:10px}
+</style></head><body>
+
+<!-- 1 ROLL-OUT -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Scalability approach · 1 of 3</p><h1>From a 1,000-outlet pilot to 5 lakh outlets a day</h1></div>
+    <div class="tag">Each wave starts only when the previous<br>one passes its quality gate</div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);flex:1">
+    <div class="wave" style="border-top:4px solid var(--teal3)"><span class="k">Wave 1 · Pilot · months 0 to 3</span><span class="v">1,000</span><span class="u">outlets a day · 2 Hindi cities · 5 distributors</span>
+      <ul><li>Live telephony with retailer opt-in through distributors</li><li>A/B test: half the outlets stay with human telecallers</li><li>Every AI order reviewed by a person for 2 weeks</li><li>Tune vocabulary from real transcripts</li></ul>
+      <div class="gate"><b>Gate:</b> conversion and order value at least equal to human control; order accuracy above 99%; opt-out below 2%</div></div>
+    <div class="wave" style="border-top:4px solid var(--teal)"><span class="k">Wave 2 · months 3 to 6</span><span class="v">25,000</span><span class="u">outlets a day · 5 languages · 50 distributors</span>
+      <ul><li>Add Tamil, Telugu, Marathi, Gujarati</li><li>Standard order API plus adapters for each distributor system</li><li>Recommendation model trained on pilot outcomes</li><li>Sales officer app for escalations</li></ul>
+      <div class="gate"><b>Gate:</b> each new language passes a 200-call test set; escalation rate below 10%</div></div>
+    <div class="wave" style="border-top:4px solid var(--amber)"><span class="k">Wave 3 · months 6 to 9</span><span class="v">1 lakh</span><span class="u">outlets a day · 8 languages · 500 distributors</span>
+      <ul><li>Add Kannada, Malayalam, Bengali</li><li>Multi-region cloud, autoscaling speech services</li><li>Approved schemes from a central scheme engine</li><li>WhatsApp order confirmation and invoice</li></ul>
+      <div class="gate"><b>Gate:</b> peak-hour latency under 1 second; cost per order below human channel</div></div>
+    <div class="wave" style="border-top:4px solid var(--ink)"><span class="k">Wave 4 · months 9 to 12</span><span class="v">5 lakh</span><span class="u">outlets a day · 10+ languages · national</span>
+      <ul><li>Add Odia, Assamese with human assist until speech quality is proven</li><li>Self-hosted speech models to cut cost</li><li>Full compliance audit: consent, DND, data protection</li><li>Human telecallers move to high-value and complex accounts</li></ul>
+      <div class="gate"><b>Gate:</b> 99.9% uptime; monthly accuracy audit on sampled calls</div></div>
+  </div>
+  <span class="pg">1 / 3</span>
+</section>
+
+<!-- 2 CAPACITY -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Scalability approach · 2 of 3</p><h1>What 5 lakh calls a day needs</h1></div>
+    <div class="tag">Window shares from the retailer preference data;<br>call length and unit costs are planning assumptions</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;flex:1">
+    <div class="grid" style="align-content:start;gap:14px">
+      <table>
+        <tr><th>Calling window</th><th class="r">Share</th><th class="r">Calls</th><th class="r">Calls at once</th></tr>
+        <tr><td>10:00 to 12:00</td><td class="r">12%</td><td class="r">60,000</td><td class="r">1,250</td></tr>
+        <tr><td>12:00 to 14:00</td><td class="r">29%</td><td class="r">1,45,000</td><td class="r">3,021</td></tr>
+        <tr><td>15:00 to 17:00</td><td class="r">19%</td><td class="r">95,000</td><td class="r">1,979</td></tr>
+        <tr class="pk"><td>17:00 to 19:00 (peak)</td><td class="r">40%</td><td class="r">2,00,000</td><td class="r">4,167</td></tr>
+      </table>
+      <p class="note">Calls at once = calls in the window × 2.5 minutes ÷ 120 minutes. Adding 25% for ringing and retries gives about 5,200 lines at peak. Moving flexible calls (callbacks, low-priority outlets) out of the evening window brings the peak down to about 3,500.</p>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="card"><p class="big">12.5 L</p><p class="lbl">talk minutes a day</p></div>
+        <div class="card"><p class="big">~5,200</p><p class="lbl">telephone lines at peak, before smoothing</p></div>
+        <div class="card"><p class="big">5,000</p><p class="lbl">human telecallers needed for the same volume (at 100 calls a day each)</p></div>
+      </div>
+    </div>
+    <div class="grid" style="align-content:start;gap:14px">
+      <div class="card"><h3>How the system scales</h3>
+        <div class="arch">
+          <div class="row"><b>Schedule</b><div class="boxes"><span class="bx">Call planner: due outlets by window</span><span class="bx">Dialler with retry rules</span></div></div>
+          <div class="row"><b>Voice</b><div class="boxes"><span class="bx a">Multi-carrier SIP pool</span><span class="bx a">Streaming speech to text</span><span class="bx a">Text to speech</span></div></div>
+          <div class="row"><b>Brain</b><div class="boxes"><span class="bx">Conversation engine (stateless)</span><span class="bx">Session store</span><span class="bx">Translation only when needed</span></div></div>
+          <div class="row"><b>Systems</b><div class="boxes"><span class="bx d">Event stream</span><span class="bx d">Distributor order APIs</span><span class="bx d">CRM tasks</span><span class="bx d">Data lake</span></div></div>
+        </div>
+        <p class="note" style="margin-top:12px">The conversation engine is light Python logic, so the cost of scale sits in telephony and speech. Those scale horizontally per region.</p></div>
+      <div class="card"><h3>Cost per call (planning assumption)</h3>
+        <table style="font-size:16px">
+          <tr><td>Telephony, 2.5 min at about Rs 0.40 a minute</td><td class="r">Rs 1.00</td></tr>
+          <tr><td>Speech to text and text to speech</td><td class="r">Rs 0.88</td></tr>
+          <tr><td>Language model and servers</td><td class="r">Rs 0.25</td></tr>
+          <tr class="pk"><td>Per connected call</td><td class="r">about Rs 2.1</td></tr>
+        </table>
+        <p class="note" style="margin-top:8px">About Rs 10.6 lakh a day for 5 lakh calls. Real rates to be negotiated and measured in the pilot.</p></div>
+    </div>
+  </div>
+  <span class="pg">2 / 3</span>
+</section>
+
+<!-- 3 LANGUAGES + GEOGRAPHIES -->
+<section class="s">
+  <div class="top">
+    <div><p class="eb">Scalability approach · 3 of 3</p><h1>Scaling across languages and geographies</h1></div>
+    <div class="tag">Language mix from the 100-retailer sample:<br>70% prefer a language other than Hindi</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1.25fr;flex:1">
+    <div class="card"><h3>Language rollout by share of outlets</h3>
+      <div class="lang"><span>Hindi</span><div class="b" style="width:100%;background:var(--teal)"></div><span>30%</span></div>
+      <div class="lang"><span>Tamil</span><div class="b" style="width:50%;background:var(--teal)"></div><span>15%</span></div>
+      <div class="lang"><span>Gujarati</span><div class="b" style="width:33%;background:var(--teal)"></div><span>10%</span></div>
+      <div class="lang"><span>Marathi</span><div class="b" style="width:33%;background:var(--teal)"></div><span>10%</span></div>
+      <div class="lang"><span>Telugu</span><div class="b" style="width:33%;background:var(--teal)"></div><span>10%</span></div>
+      <div class="lang"><span>Kannada</span><div class="b" style="width:17%;background:var(--amber)"></div><span>5%</span></div>
+      <div class="lang"><span>Malayalam</span><div class="b" style="width:17%;background:var(--amber)"></div><span>5%</span></div>
+      <div class="lang"><span>Bengali</span><div class="b" style="width:17%;background:var(--amber)"></div><span>5%</span></div>
+      <div class="lang"><span>Odia</span><div class="b" style="width:17%;background:var(--ink)"></div><span>5%</span></div>
+      <div class="lang"><span>Assamese</span><div class="b" style="width:17%;background:var(--ink)"></div><span>5%</span></div>
+      <p class="note" style="margin-top:10px">Wave 1: Hindi and English. Wave 2: Tamil, Telugu, Marathi, Gujarati (75% of outlets covered). Wave 3: Kannada, Malayalam, Bengali. Wave 4: Odia, Assamese, where speech models are weakest, with human assist at first.</p></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;align-content:start">
+      <div class="card"><h3>Per language, before launch</h3><ul>
+        <li>Brand names, pack sizes and local units ("dabba", "peti", "darjan") added to the speech vocabulary</li>
+        <li>Number words and local ways of saying quantity</li>
+        <li>A natural regional voice and greeting</li>
+        <li>200 test calls; order accuracy above 99%</li></ul></div>
+      <div class="card"><h3>Same engine everywhere</h3><p>Business rules, stock checks and order output do not change by language. Only the language layer is added, so each new language is weeks of work, not a rebuild. The prototype already does this for 8 regional languages through translation.</p></div>
+      <div class="card"><h3>Geography</h3><ul>
+        <li>Calling windows learned per region and outlet</li>
+        <li>Regional seasonality and festivals feed quantity suggestions</li>
+        <li>State-level schemes from one scheme engine</li>
+        <li>Rural outlets (12%): shorter calls, WhatsApp fallback on weak networks</li></ul></div>
+      <div class="card"><h3>Distributors and compliance</h3><ul>
+        <li>One order API; adapters for each distributor system; CSV or WhatsApp for the smallest</li>
+        <li>Consent records and do-not-call checks before every dial</li>
+        <li>Data protection: masked numbers, regional data storage</li></ul></div>
+    </div>
+  </div>
+  <span class="pg">3 / 3</span>
+</section>
+</body></html>
