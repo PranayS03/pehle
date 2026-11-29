@@ -8,6 +8,7 @@ Built for the Marico x IIT Madras IGNITE build challenge (AI-powered General Tra
 
 | | |
 |---|---|
+| **Live demo** | **[pehle.onrender.com](https://pehle.onrender.com)** (free plan: first visit after a quiet spell takes about a minute to wake) |
 | Tests | 29 of 29 pass: 19 workbook scenarios, 6 surprise scenarios, 4 model and safety checks |
 | Languages | Hindi, Hinglish and English offline; 8 regional languages through an optional language model layer |
 | Voice | Two-way, hands-free, in the browser |
