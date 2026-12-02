@@ -1,7 +1,7 @@
 # Scenario test report
 
 Each scenario is played against the agent and checked automatically.
-**29 of 29 passed.**
+**32 of 32 passed.**
 
 | ID | Scenario | Result |
 |---|---|---|
@@ -30,7 +30,10 @@ Each scenario is played against the agent and checked automatically.
 | S4 | Quantity changed midway | PASS |
 | S5 | 10 boxes, not 10 pieces | PASS |
 | S6 | Refuses order, agrees to callback | PASS |
-| X1 | Tamil retailer without LLM (English fallback) | PASS |
+| X1 | Tamil store, retailer answers in English | PASS |
+| L1 | Tamil call, no language model | PASS |
+| L2 | Bengali call, no language model | PASS |
+| L3 | Odia call, no language model | PASS |
 | X2 | Do-not-call retailer is never dialled | PASS |
 | X3 | Early warning: retailer drifting away gets a sales visit | PASS |
 | X4 | Quantity follows the newsvendor model, not a fixed rule | PASS |
@@ -49,7 +52,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Order has Parachute 5
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 12 pieces. Kul 2,112 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 6895 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 1481 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 12, value Rs 2,112
@@ -95,7 +98,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Final order shows 15.
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 15 pieces. Kul 2,640 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 2737 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 1810 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 15, value Rs 2,640
@@ -115,7 +118,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Switched to English a
 - **Retailer:** No, not now
 - **Agent:** No problem. Let me read back your order: 10 pieces of Parachute 500 ml and 5 pieces of Livon Serum 50 ml. Total 2,180 rupees. Shall I place the order?
 - **Retailer:** Yes, please place it
-- **Agent:** Thank you! Your order number 6899 has been placed. Your distributor will deliver it soon. Have a good day!
+- **Agent:** Thank you! Your order number 6845 has been placed. Your distributor will deliver it soon. Have a good day!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, P013 x 5, value Rs 2,180
@@ -127,7 +130,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Complaint ticket reco
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** pichhli baar order galat aaya tha, quantity kam thi
-- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 3899 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
+- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 5469 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
 - **Retailer:** haan
 - **Agent:** Ji, bataiye, aur kya chahiye?
 - **Retailer:** Parachute 500 ml ke 8
@@ -137,7 +140,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Complaint ticket reco
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 8 pieces. Kul 1,408 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 6725 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 6941 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: complaint, order_placed.
 Order: P001 x 8, value Rs 1,408
@@ -157,7 +160,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked for pieces per 
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 200 ml ke 24 pieces. Kul 2,016 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 8893 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 9062 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P002 x 24, value Rs 2,016
@@ -177,7 +180,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: No discount applied; 
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 10 pieces. Kul 1,760 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 5833 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 7345 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: discount_request, order_placed.
 Order: P001 x 10, value Rs 1,760
@@ -200,7 +203,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Human escalation reco
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** mujhe salesman se baat karni hai
-- **Agent:** Bilkul. Main sales representative ko aapko call karne ke liye bol rahi hoon, ticket number 7674. Tab tak kya aaj ka order main le loon?
+- **Agent:** Bilkul. Main sales representative ko aapko call karne ke liye bol rahi hoon, ticket number 4109. Tab tak kya aaj ka order main le loon?
 - **Retailer:** nahi
 - **Agent:** Theek hai, woh jaldi aapko call karenge. Dhanyavaad!
 
@@ -221,7 +224,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked for a number; n
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 18 pieces. Kul 3,168 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 6316 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 5179 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 18, value Rs 3,168
@@ -241,7 +244,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked which pack, the
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 200 ml ke 10 pieces. Kul 840 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 7694 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 6211 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P002 x 10, value Rs 840
@@ -261,7 +264,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Capped at available s
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Saffola Active 1 litre ke 6 packs. Kul 936 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 8569 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 1297 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: backorder_followup, order_placed.
 Order: P008 x 6, value Rs 936
@@ -279,7 +282,7 @@ Retailer R007 (Ganesh Kirana Store, Hindi). Pass criterion: One relevant suggest
 - **Retailer:** nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 10 pieces. Kul 1,760 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 9634 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 7126 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, value Rs 1,760
@@ -317,7 +320,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Only corrected order 
 - **Retailer:** nahi, Nihar 8 kar do
 - **Agent:** Nihar Naturals 200 ml ab 8 pieces kar diye. Main order confirm kar leti hoon: Parachute 500 ml ke 10 pieces aur Nihar Naturals 200 ml ke 8 pieces. Kul 2,368 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 6847 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 9302 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, P017 x 8, value Rs 2,368
@@ -337,7 +340,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Asked to repeat; noth
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Parachute 500 ml ke 15 pieces. Kul 2,640 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 4741 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 2549 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 15, value Rs 2,640
@@ -368,7 +371,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Context kept across l
 - **Retailer:** No, not now
 - **Agent:** No problem. Let me read back your order: 6 pieces of Parachute 200 ml and 4 pieces of Set Wet Hair Gel 250 g. Total 904 rupees. Shall I place the order?
 - **Retailer:** Yes, please place it
-- **Agent:** Thank you! Your order number 3214 has been placed. Your distributor will deliver it soon. Have a good day!
+- **Agent:** Thank you! Your order number 9370 has been placed. Your distributor will deliver it soon. Have a good day!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P002 x 6, P014 x 4, value Rs 904
@@ -388,7 +391,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Offered in-stock Livo
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Livon Serum 50 ml ke 6 pieces. Kul 504 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 4044 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 6379 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: out_of_stock_demand, order_placed.
 Order: P013 x 6, value Rs 504
@@ -400,7 +403,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Complaint logged with
 - **Retailer:** haan
 - **Agent:** Dhanyavaad! Bas do minute lungi. Pichhli baar aapne Saffola Oats 1 kg ke 7 pieces liye the. Aapki bikri ke hisaab se is baar mera suggestion hai: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kya yahi bhej doon, ya aap quantity batayenge?
 - **Retailer:** last time aapne 200 ml ki jagah 500 ml bhej diya, galat order tha
-- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 3221 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
+- **Agent:** Maaf kijiye, aisa nahi hona chahiye tha. Maine complaint number 8647 darj kar li hai, sales officer 24 ghante mein aapse baat karenge. Kya aaj ka order bhi le loon?
 - **Retailer:** nahi
 - **Agent:** Koi baat nahi, samay dene ke liye dhanyavaad. Jab bhi zarurat ho, hum yahin hain.
 
@@ -421,7 +424,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Updated to 20 only.
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Nihar Naturals 200 ml ke 20 pieces aur Parachute 500 ml ke 6 pieces. Kul 2,576 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 7227 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 5619 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P017 x 20, P001 x 6, value Rs 2,576
@@ -441,7 +444,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Clarified box size: 1
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Yeh order aapke aam order se kaafi bada hai, ek baar quantities check kar lijiye. Main order confirm kar leti hoon: Parachute 500 ml ke 120 pieces. Kul 21,120 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 6509 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 8836 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 120, value Rs 21,120
@@ -457,10 +460,10 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Callback created for 
 
 Outcome: `callback_scheduled`. Events: callback.
 
-## X1 Tamil retailer without LLM (English fallback): PASS
-Retailer R010 (Patel Provisions, Tamil). Pass criterion: Order taken in English.
+## X1 Tamil store, retailer answers in English: PASS
+Retailer R010 (Patel Provisions, Tamil). Pass criterion: Ira opens in Tamil, follows the retailer into English.
 
-- **Agent:** Vanakkam! This is Ira, Marico's AI sales assistant. Am I speaking with Patel Provisions? We can talk in Hindi or English.
+- **Agent:** வணக்கம் Patel ji! நான் Ira, Marico-வின் AI சேல்ஸ் அசிஸ்டன்ட் பேசுறேன். Patel Provisions கடையா பேசுறது?
 - **Retailer:** Yes, speaking
 - **Agent:** Thank you Patel ji! I'll take just two minutes. Last time you took 5 pieces of Parachute 1 litre. Based on your sales, my suggestion this time is 9 pieces of Parachute 1 litre, 5 packs of Saffola Gold 5 litre and 5 pieces of Saffola Oats 500 g. Shall I send that, or would you like to tell me the quantities?
 - **Retailer:** Send 10 Parachute 500 ml
@@ -470,10 +473,66 @@ Retailer R010 (Patel Provisions, Tamil). Pass criterion: Order taken in English.
 - **Retailer:** No, not now
 - **Agent:** No problem. Let me read back your order: 10 pieces of Parachute 500 ml. Total 1,760 rupees. Shall I place the order?
 - **Retailer:** Yes, please place it
-- **Agent:** Thank you Patel ji! Your order number 5295 has been placed. Your distributor will deliver it soon. Have a good day!
+- **Agent:** Thank you Patel ji! Your order number 3078 has been placed. Your distributor will deliver it soon. Have a good day!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P001 x 10, value Rs 1,760
+
+## L1 Tamil call, no language model: PASS
+Retailer R010 (Patel Provisions, Tamil). Pass criterion: Whole call in Tamil; 10 + 12 Parachute confirmed.
+
+- **Agent:** வணக்கம் Patel ji! நான் Ira, Marico-வின் AI சேல்ஸ் அசிஸ்டன்ட் பேசுறேன். Patel Provisions கடையா பேசுறது?
+- **Retailer:** ஆமாம், சொல்லுங்க
+- **Agent:** நன்றி Patel ji! இரண்டு நிமிடம் மட்டும். போன முறை நீங்க Parachute 1 litre 5 பீஸ் வாங்கினீங்க. உங்க விற்பனைப்படி இந்த முறை என் பரிந்துரை: Parachute 1 litre 9 பீஸ், Saffola Gold 5 litre 5 பேக் மற்றும் Saffola Oats 500 g 5 பீஸ். இதையே அனுப்பட்டுமா, இல்ல நீங்க அளவு சொல்றீங்களா?
+- **Retailer:** பாராசூட் 500 ml பத்து பீஸ்
+- **Agent:** சரி, Parachute 500 ml 10 பீஸ் குறித்துக்கொண்டேன். வேற ஏதாவது வேணுமா?
+- **Retailer:** பாராசூட் 200 ml பன்னிரண்டு பீஸ்
+- **Agent:** சரி, Parachute 200 ml 12 பீஸ் குறித்துக்கொண்டேன். வேற ஏதாவது வேணுமா?
+- **Retailer:** போதும்
+- **Agent:** ஒரு சின்ன பரிந்துரை: நீங்க Saffola Oats 500 g வழக்கமா வாங்குவீங்க, போன முறை 2. இந்த முறை 5 பீஸ் அனுப்பட்டுமா?
+- **Retailer:** வேண்டாம்
+- **Agent:** பரவாயில்லை. ஆர்டரை உறுதி செய்கிறேன்: Parachute 500 ml 10 பீஸ் மற்றும் Parachute 200 ml 12 பீஸ். மொத்தம் 2,768 ரூபாய். ஆர்டர் போடட்டுமா?
+- **Retailer:** ஆமாம், ஆர்டர் பண்ணுங்க
+- **Agent:** நன்றி Patel ji! உங்க ஆர்டர் நம்பர் 6511 போடப்பட்டது. டிஸ்ட்ரிபியூட்டர் சீக்கிரம் டெலிவரி செய்வார். நல்ல நாள்!
+
+Outcome: `order_placed`. Events: order_placed.
+Order: P001 x 10, P002 x 12, value Rs 2,768
+
+## L2 Bengali call, no language model: PASS
+Retailer R037 (Gupta General Store, Bengali). Pass criterion: Whole call in Bengali; native digits and counting words understood.
+
+- **Agent:** নমস্কার Gupta ji! আমি Ira, Marico-র AI সেলস অ্যাসিস্ট্যান্ট বলছি। এটা কি Gupta General Store?
+- **Retailer:** হ্যাঁ বলুন
+- **Agent:** ধন্যবাদ Gupta ji! মাত্র দু মিনিট নেব। গতবার আপনি Saffola Gold 1 litre 7 প্যাক নিয়েছিলেন। আপনার বিক্রি দেখে এবার আমার পরামর্শ: Saffola Gold 1 litre 13 প্যাক, Parachute 200 ml 9 পিস আর Parachute Advansed Aloe Vera 200 ml 10 পিস। এটাই পাঠাব, নাকি আপনি পরিমাণ বলবেন?
+- **Retailer:** প্যারাসুট 500 ml দশটা আর প্যারাসুট 200 ml ১২টা
+- **Agent:** ঠিক আছে, Parachute 500 ml 10 পিস আর Parachute 200 ml 12 পিস লিখে নিলাম। আর কিছু লাগবে?
+- **Retailer:** আর কিছু লাগবে না
+- **Agent:** অর্ডারটা মিলিয়ে নিই: Parachute 500 ml 10 পিস আর Parachute 200 ml 12 পিস। মোট 2,768 টাকা। অর্ডারটা দিয়ে দেব?
+- **Retailer:** হ্যাঁ, অর্ডার করে দিন
+- **Agent:** ধন্যবাদ Gupta ji! আপনার অর্ডার নম্বর 7132 দেওয়া হয়েছে। ডিস্ট্রিবিউটর তাড়াতাড়ি ডেলিভারি দেবেন। দিনটা ভালো কাটুক!
+
+Outcome: `order_placed`. Events: order_placed.
+Order: P001 x 10, P002 x 12, value Rs 2,768
+
+## L3 Odia call, no language model: PASS
+Retailer R038 (Friends Kirana Store, Odia). Pass criterion: Whole call in Odia; order confirmed.
+
+- **Agent:** ନମସ୍କାର! ମୁଁ Ira, Marico ର AI ସେଲ୍ସ ଆସିଷ୍ଟାଣ୍ଟ କହୁଛି। ଏହା କ'ଣ Friends Kirana Store?
+- **Retailer:** ହଁ କୁହନ୍ତୁ
+- **Agent:** ଧନ୍ୟବାଦ! କେବଳ ଦୁଇ ମିନିଟ୍ ନେବି। ଗତ ଥର ଆପଣ Saffola Active 1 litre 11 ପ୍ୟାକ୍ ନେଇଥିଲେ। ଆପଣଙ୍କ ବିକ୍ରି ଅନୁସାରେ ଏଥର ମୋ ପରାମର୍ଶ: Saffola Active 1 litre 13 ପ୍ୟାକ୍, Nihar Naturals 500 ml 19 ପିସ୍ ଓ Livon Serum 100 ml 19 ପିସ୍। ଏହାହିଁ ପଠାଇବି, ନା ଆପଣ ପରିମାଣ କହିବେ?
+- **Retailer:** ପ୍ୟାରାସୁଟ୍ 500 ml ଦଶଟା
+- **Agent:** ଠିକ୍ ଅଛି, Parachute 500 ml 10 ପିସ୍ ଲେଖି ନେଲି। ଆଉ କିଛି ଦରକାର କି?
+- **Retailer:** ପ୍ୟାରାସୁଟ୍ 200 ml ୧୨ ପିସ୍
+- **Agent:** ଠିକ୍ ଅଛି, Parachute 200 ml 12 ପିସ୍ ଲେଖି ନେଲି। ଆଉ କିଛି ଦରକାର କି?
+- **Retailer:** ଆଉ କିଛି ନାହିଁ
+- **Agent:** ଗୋଟିଏ ଛୋଟ ପରାମର୍ଶ: Saffola Gold 1 litre ଆପଣଙ୍କ ଦୋକାନରେ ଭଲ ଚାଲିବ। ଟ୍ରାଏଲ୍ ପାଇଁ 3 ପ୍ୟାକ୍ ରଖିବେ କି?
+- **Retailer:** ନାହିଁ
+- **Agent:** କିଛି ଅସୁବିଧା ନାହିଁ। ଅର୍ଡରଟି ମିଳାଇ ନେଉଛି: Parachute 500 ml 10 ପିସ୍ ଓ Parachute 200 ml 12 ପିସ୍। ମୋଟ 2,768 ଟଙ୍କା। ଅର୍ଡର କରିଦେବି କି?
+- **Retailer:** ହଁ, ଅର୍ଡର କରିଦିଅନ୍ତୁ
+- **Agent:** ଧନ୍ୟବାଦ! ଆପଣଙ୍କ ଅର୍ଡର ନମ୍ବର 8450 ହୋଇଗଲା। ଡିଷ୍ଟ୍ରିବ୍ୟୁଟର ଶୀଘ୍ର ଡେଲିଭରି କରିବେ। ଦିନଟି ଶୁଭ ହେଉ!
+
+Outcome: `order_placed`. Events: order_placed.
+Order: P001 x 10, P002 x 12, value Rs 2,768
 
 ## X2 Do-not-call retailer is never dialled: PASS
 Retailer R001 (Sharma Traders, Hindi). Pass criterion: Call blocked before dialling.
@@ -508,7 +567,7 @@ Retailer R003 (Friends Provisions, Hindi). Pass criterion: Pitched quantities co
 - **Retailer:** nahi, abhi nahi
 - **Agent:** Koi baat nahi. Main order confirm kar leti hoon: Saffola Oats 1 kg ke 9 pieces, Saffola Oats 500 g ke 12 pieces aur Parachute 500 ml ke 10 pieces. Kul 6,104 rupaye. Kya main order place kar doon?
 - **Retailer:** haan confirm kar dijiye
-- **Agent:** Dhanyavaad! Aapka order number 9834 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
+- **Agent:** Dhanyavaad! Aapka order number 5239 place ho gaya hai. Distributor jaldi delivery karega. Aapka din shubh ho!
 
 Outcome: `order_placed`. Events: order_placed.
 Order: P010 x 9, P009 x 12, P001 x 10, value Rs 6,104

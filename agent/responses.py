@@ -1,4 +1,4 @@
-"""Agent lines in Hinglish ('hi') and English ('en'). Persona: Ira, the voice of Pehle (Marico's AI reorder assistant)."""
+"""Agent lines in Hinglish ('hi') and English ('en'); Tamil, Bengali and Odia come from regional.py. Persona: Ira, the voice of Pehle (Marico's AI reorder assistant)."""
 
 R = {
     "greet": {
@@ -60,6 +60,10 @@ R = {
         "en": "Which product is that for? Please tell me the product name.",
     },
     "ask_qty": {"hi": "{item} ke kitne {unit} bhejun?", "en": "How many {unit} of {item} should I send?"},
+    "size_last": {
+        "hi": "Pichhli baar aapne {lines} liye the. Is baar kitne bhejun?",
+        "en": "Last time you took {lines}. How many this time?",
+    },
     "ask_qty_last": {"hi": "Pichhli baar {last} liye the.", "en": "Last time you took {last}."},
     "vague_qty": {
         "hi": "Bilkul. Bas exact number bata dijiye, {item} ke kitne {unit}?",
@@ -179,6 +183,12 @@ SPEECH_CODES = {
     "Bengali": "bn-IN", "Gujarati": "gu-IN", "Marathi": "mr-IN", "Odia": "or-IN", "Assamese": "as-IN",
     "English": "en-IN",
 }
+
+
+from .regional import R_REG  # noqa: E402
+
+for _k, _v in R_REG.items():
+    R.setdefault(_k, {}).update(_v)
 
 
 def say(key: str, lang: str, **kw) -> str:

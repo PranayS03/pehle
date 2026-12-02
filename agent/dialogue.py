@@ -19,7 +19,8 @@ from .logic import (MAX_MISUNDERSTANDINGS, alternative_for, cross_sell, is_high_
                     retention_flag)
 from .nlu import ItemReq, has_any, parse, SAME_AS_LAST
 from .responses import NATIVE_HELLO, SPEECH_CODES, say
-from .text import detect_language, has_other_indic_script, normalise
+from .regional import AND as REG_AND, LANG_CODES, SPEECH as REG_SPEECH, has_regional_script, to_roman, when_text
+from .text import ENGLISH_MARKERS, HINDI_MARKERS, detect_language, has_other_indic_script, normalise
 
 SURNAMES = {"Sharma", "Gupta", "Patel", "Kumar", "Anand", "Mohammed"}
 _seq = itertools.count(1)
@@ -40,14 +41,24 @@ def _money(v: float) -> str:
 
 
 class Call:
-    def __init__(self, ds: DataStore, cat: Catalog, retailer_id: str, now: datetime | None = None, persist: bool = True):
+    def __init__(self, ds: DataStore, cat: Catalog, retailer_id: str, now: datetime | None = None, persist: bool = True,
+                 language: str | None = None):
         self.ds, self.cat = ds, cat
         self.r = ds.retailers[retailer_id]
         self.now = now or datetime.now()
         self.persist = persist
         self.call_id = _id("CALL")
-        self.lang = "hi" if self.r.language == "Hindi" else "en"
-        self.native = self.r.language if self.r.language != "Hindi" else None
+        # Call language: the store's preference unless the operator picks another one.
+        self.lang_name = language or self.r.language
+        self.native = None
+        if self.lang_name in LANG_CODES:          # Tamil, Bengali, Odia: built in, no LLM needed
+            self.lang = LANG_CODES[self.lang_name]
+        elif self.lang_name == "Hindi":
+            self.lang = "hi"
+        else:
+            self.lang = "en"
+            if self.lang_name != "English":
+                self.native = self.lang_name     # other regional languages: optional LLM layer
         self.use_native = bool(self.native) and llm.enabled()
         self.state = "identity"
         self.cart: "OrderedDict[str, int]" = OrderedDict()
@@ -80,12 +91,14 @@ class Call:
     def _item_line(self, sku: str, q: int) -> str:
         if self.lang == "hi":
             return f"{self.cat.say(sku)} ke {q} {self._unit(sku, q)}"
+        if self.lang in REG_AND:
+            return f"{self.cat.say(sku)} {q} {self._unit(sku, q)}"
         return f"{q} {self._unit(sku, q)} of {self.cat.say(sku)}"
 
     def _join(self, parts: list[str]) -> str:
         if len(parts) <= 1:
             return "".join(parts)
-        conj = " aur " if self.lang == "hi" else " and "
+        conj = REG_AND.get(self.lang) or (" aur " if self.lang == "hi" else " and ")
         return ", ".join(parts[:-1]) + conj + parts[-1]
 
     def _event(self, etype: str, details: str = "", due_at: str = "") -> dict:
@@ -118,7 +131,7 @@ class Call:
         text = " ".join(p for p in parts if p).strip()
         self.last_agent = text
         shown = text
-        voice = "en-IN" if self.lang in ("en", "hi") else "en-IN"
+        voice = REG_SPEECH.get(self.lang, "en-IN")
         if self.use_native:
             tr = llm.translate_reply(text, self.native)
             if tr:
@@ -138,7 +151,7 @@ class Call:
                          "stock_now": self.ds.stock(self.r.distributor, sku)})
         return {
             "call_id": self.call_id, "retailer_id": self.r.rid, "state": self.state, "lang": self.lang,
-            "listen_lang": (SPEECH_CODES.get(self.native) if self.use_native else ("hi-IN" if self.lang == "hi" else "en-IN")),
+            "listen_lang": (SPEECH_CODES.get(self.native) if self.use_native else REG_SPEECH.get(self.lang) or ("hi-IN" if self.lang == "hi" else "en-IN")),
             "pending": self.pending["type"] if self.pending else None, "cart": cart,
             "cart_value_inr": round(sum(c["line_value_inr"] for c in cart), 2), "events": self.events,
             "order": self.order, "closed": self.closed, "outcome": self.outcome,
@@ -193,7 +206,15 @@ class Call:
 
         # 1. language: translate other Indian scripts with the LLM, otherwise normalise directly
         raw = text
-        if has_other_indic_script(text):
+        reg_script = None
+        if has_regional_script(text):            # Tamil, Bengali, Odia: built-in word map, no LLM
+            for code, rng in (("ta", "\u0B80-\u0BFF"), ("bn", "\u0980-\u09FF"), ("or", "\u0B00-\u0B7F")):
+                if re.search(f"[{rng}]", text):
+                    reg_script = code
+                    break
+            text = to_roman(text)
+            self.transcript[-1]["understood_as"] = text
+        elif has_other_indic_script(text):
             eng = llm.to_simple_english(text, self._context())
             if eng:
                 text = eng
@@ -203,7 +224,23 @@ class Call:
                 return self._reply([self._t("not_understood")])
         norm = normalise(text)
         prev_lang = self.lang
-        if not has_other_indic_script(raw):
+        if reg_script and self.lang != reg_script and (self.state == "identity" or len(raw.split()) >= 2):
+            self.lang = reg_script                # the retailer answered in Tamil, Bengali or Odia
+            self.use_native = False
+        elif self.lang in REG_AND and not reg_script:
+            # the retailer asked for, or is clearly speaking, Hindi or English
+            if re.search(r"\b(english|hindi)\b", norm):
+                self.lang = "en" if "english" in norm.split() else "hi"
+            else:
+                # Latin or Devanagari speech in a Tamil, Bengali or Odia call: follow the retailer
+                words = re.findall(r"[a-z]+", norm)
+                en = sum(w in ENGLISH_MARKERS for w in words)
+                hi = sum(w in HINDI_MARKERS for w in words) + (3 if re.search(r"[\u0900-\u097F]", raw) else 0)
+                if en and en > hi:
+                    self.lang = "en"
+                elif hi and hi > en:
+                    self.lang = "hi"
+        elif not has_other_indic_script(raw):
             new_lang = detect_language(raw, norm, self.lang)
             if new_lang != self.lang or (self.use_native and re.search(r"[A-Za-zऀ-ॿ]", raw)):
                 self.lang = new_lang
@@ -212,6 +249,8 @@ class Call:
         parts: list[str] = []
         if self.lang != prev_lang and re.search(r"\b(english|hindi)\b", norm):
             parts.append(say("switch_en" if self.lang == "en" else "switch_hi", self.lang))
+        elif self.lang != prev_lang and self.lang in REG_AND and prev_lang not in REG_AND and self.state != "identity":
+            parts.append(say("switch_reg", self.lang))
 
         # 2. unclear speech: never guess
         if confidence is not None and confidence < 0.5:
@@ -223,9 +262,11 @@ class Call:
         p = parse(norm, self.cat, self.r.history, self.focus_family, self.focus_sku)
         I = p.intents
         has_items = bool(p.items)
+        if self.lang != prev_lang and re.search(r"\b(english|hindi)\b", norm) and not has_items:
+            I -= {"yes", "no", "done"}   # "speak in Hindi" is a language request, never an answer
 
         # 3. safety and consent first
-        if "wrong_person" in I or (self.state == "identity" and "no" in I and "yes" not in I and not ({"busy", "human"} & I) and not has_items):
+        if "wrong_person" in I or (self.state == "identity" and "no" in I and "yes" not in I and not ({"busy", "human", "dnc"} & I) and not has_items):
             self._event("wrong_contact", f"Person said: {raw}")
             self._close("wrong_person")
             return self._reply(parts + [self._t("wrong_person")])
@@ -374,6 +415,17 @@ class Call:
         if handled:
             if self.cart or self.state == "ordering":
                 parts.append(self._t("anything_else"))
+            return self._reply(parts)
+        if self.lang != prev_lang and parts:
+            # Only a language change this turn: repeat the open question in the new language.
+            if self.state == "pitch" and self.pitched:
+                parts.extend(self._pitch())
+            elif self.state == "identity":
+                parts.append(self._t("greet", store=self.r.name))
+            elif self.state == "confirm" and self.cart:
+                parts.append(self._summary())
+            else:
+                parts.append(self._t("ask_more"))
             return self._reply(parts)
         return self._not_understood(parts)
 
@@ -597,9 +649,7 @@ class Call:
             if len(hist) >= 2 and it.qty is None and it.qty_kind == "exact" and not it.size_hint:
                 last = [self._item_line(s, self.r.history[s].last_qty) for s in hist]
                 self.pending = {"type": "size", "family": fam, "qty": None, "kind": "exact", "box": None, "hint": hint}
-                lead = "Pichhli baar aapne " if self.lang == "hi" else "Last time you took "
-                tail = " liye the. Is baar kitne bhejun?" if self.lang == "hi" else ". How many this time?"
-                return [lead + self._join(last) + tail]
+                return [self._t("size_last", lines=self._join(last))]
             self.pending = {"type": "size", "family": fam, "qty": it.qty, "kind": it.qty_kind, "box": it.box_count, "hint": hint}
             out = [self._t("ask_size", family=FAMILIES[fam]["say"], sizes=self.cat.sizes_text(fam))]
             if hint:
@@ -731,7 +781,7 @@ class Call:
         self.order = {
             "order_id": oid, "created_at": oms.now_iso(), "channel": "AI_TELECALL", "call_id": self.call_id,
             "retailer_id": self.r.rid, "retailer_name": self.r.name, "city": self.r.city,
-            "distributor_id": self.r.distributor, "language": self.r.language,
+            "distributor_id": self.r.distributor, "language": self.lang_name,
             "lines": lines, "order_value_inr": total, "currency": "INR",
             "confirmation_status": "CONFIRMED_BY_RETAILER", "confirmation_utterance": last_retailer,
             "review_flag": "HIGH_VALUE_CHECK" if is_high_value(self.r, total) else None,
@@ -790,7 +840,9 @@ class Call:
         is_today = dt.date() == now.date()
         h12 = dt.hour % 12 or 12
         ampm = "AM" if dt.hour < 12 else "PM"
-        if self.lang == "hi":
+        if self.lang in REG_AND:
+            txt = when_text(self.lang, is_today, h12)
+        elif self.lang == "hi":
             txt = f"{'aaj' if is_today else 'kal'} {h12} baje"
         else:
             txt = f"{'today' if is_today else 'tomorrow'} at {h12} {ampm}"

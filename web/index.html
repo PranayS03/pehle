@@ -100,6 +100,10 @@ pre{background:#0f1726;color:#d6e2f0;padding:10px;border-radius:8px;font-size:11
     <div id="callhead">
       <div class="t"><b id="rname">Select a retailer</b><div id="rmeta">Pick a retailer from the call plan on the left.</div></div>
       <span id="state"></span>
+      <select id="clang" title="Language Ira opens the call in" aria-label="Call language" style="width:auto">
+        <option value="">Store's language</option><option>Hindi</option><option>English</option>
+        <option>Tamil</option><option>Bengali</option><option>Odia</option>
+      </select>
       <button id="start" class="primary" disabled>Start call</button>
       <button id="end" disabled>End</button>
     </div>
@@ -115,7 +119,7 @@ pre{background:#0f1726;color:#d6e2f0;padding:10px;border-radius:8px;font-size:11
         <label class="tg">Mic language <select id="listen" style="width:auto">
           <option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="ta-IN">Tamil</option>
           <option value="te-IN">Telugu</option><option value="kn-IN">Kannada</option><option value="ml-IN">Malayalam</option>
-          <option value="bn-IN">Bengali</option><option value="gu-IN">Gujarati</option><option value="mr-IN">Marathi</option>
+          <option value="bn-IN">Bengali</option><option value="gu-IN">Gujarati</option><option value="mr-IN">Marathi</option><option value="or-IN">Odia</option>
         </select></label>
         <label class="tg">Voice <select id="voice" style="width:auto;max-width:210px"></select></label>
         <label class="tg"><input type="checkbox" id="speak" checked> Speak replies</label>
@@ -144,6 +148,21 @@ let RET = [], sel = null, call = null, listening = false, rec = null, speaking =
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const inr = v => "₹" + Number(v).toLocaleString("en-IN", {maximumFractionDigits:0});
 
+const NATIVE_CHIPS = {
+  ta: ["ஆமாம், சொல்லுங்க", "ஆமாம் அனுப்புங்க", "பாராசூட் 500 ml பத்து பீஸ்", "சஃபோலா கோல்ட் 1 லிட்டர் 5 பேக்", "போதும்",
+       "வேண்டாம்", "ஆமாம் ஆர்டர் பண்ணுங்க", "தள்ளுபடி கொடுங்க", "நாளைக்கு சாயங்காலம் 5 மணிக்கு கால் பண்ணுங்க", "கால் பண்ணாதீங்க", "இங்கிலீஷ்ல பேசலாம்"],
+  bn: ["হ্যাঁ বলুন", "পাঠিয়ে দিন", "প্যারাসুট 500 ml দশটা", "সাফোলা গোল্ড 1 লিটার ৫টা", "আর কিছু লাগবে না", "না, এখন না",
+       "হ্যাঁ, অর্ডার করে দিন", "একটু ছাড় দিন", "কাল সন্ধ্যা ৫টায় ফোন করবেন", "আর ফোন করবেন না", "হিন্দিতে কথা বলুন"],
+  or: ["ହଁ କୁହନ୍ତୁ", "ହଁ ପଠାନ୍ତୁ", "ପ୍ୟାରାସୁଟ୍ 500 ml ଦଶଟା", "ସଫୋଲା ଗୋଲ୍ଡ 1 ଲିଟର ୫ଟା", "ଆଉ କିଛି ନାହିଁ", "ନାହିଁ",
+       "ହଁ, ଅର୍ଡର କରିଦିଅନ୍ତୁ", "ରିହାତି ଦିଅନ୍ତୁ", "କାଲି ସଞ୍ଜରେ ୫ଟାରେ ଫୋନ୍ କରିବେ", "ଫୋନ୍ କରନ୍ତୁ ନାହିଁ", "ଇଂରାଜୀରେ କଥା ହେବା"],
+};
+let chipLang = null;
+function setChips(lang){
+  const key = NATIVE_CHIPS[lang] ? lang : "hi";
+  if (key === chipLang) return;
+  chipLang = key;
+  $("#chips").innerHTML = (NATIVE_CHIPS[key] || CHIPS).map(c => `<button class="chip">${esc(c)}</button>`).join("");
+}
 const CHIPS = ["Haan ji, boliye", "Haan, wahi bhej do", "Parachute 500 ml ke 15 aur 200 ml ke 10", "Saffola Gold 10 litre", "Parachute chhoti bottle ke 10",
   "10 box bhej do", "ek box mein 12 pieces", "nahi 10 nahi 15 kar do", "bas itna hi", "haan confirm kar dijiye", "Can we talk in English?",
   "Livon serum 100 ml ke 5", "thoda discount do", "pichhli baar galat order aaya tha", "salesman se baat karni hai",
@@ -151,11 +170,11 @@ const CHIPS = ["Haan ji, boliye", "Haan, wahi bhej do", "Parachute 500 ml ke 15 
 
 async function init(){
   const st = await api("/api/status");
-  $("#llm").textContent = st.llm ? "LLM: " + st.llm + " (regional languages on)" : "LLM: off (Hindi + English rules)";
+  $("#llm").textContent = st.llm ? "LLM: " + st.llm + " · built in: Hindi, English, Tamil, Bengali, Odia" : "Built in: Hindi, English, Tamil, Bengali, Odia";
   $("#llm").className = "pill" + (st.llm ? "" : " off");
   RET = await api("/api/retailers");
   renderList();
-  $("#chips").innerHTML = CHIPS.map(c => `<button class="chip">${esc(c)}</button>`).join("");
+  setChips("hi");
   $("#chips").onclick = e => { if (e.target.classList.contains("chip") && call && !call.closed) send(e.target.textContent); };
   loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
 }
@@ -176,7 +195,9 @@ async function pick(id){
   $("#rname").textContent = c.name;
   $("#rmeta").textContent = `${c.retailer_id} · ${c.city}, ${c.state} · ${c.language} · ${c.outlet_type} · distributor ${c.distributor_id}`;
   $("#start").disabled = false;
-  $("#listen").value = c.language === "Hindi" ? "hi-IN" : "en-IN";
+  const SPK = {Hindi:"hi-IN", Tamil:"ta-IN", Bengali:"bn-IN", Odia:"or-IN"};
+  $("#listen").value = SPK[c.language] || "en-IN";
+  setChips({Tamil:"ta", Bengali:"bn", Odia:"or"}[c.language] || "hi");
   $("#profile").innerHTML = `<div class="why ${c.priority.eligible ? "" : "no"}">${c.priority.eligible ? "Call today: " : "Not prioritised: "}${esc(c.priority.reason)}</div>
    <div class="kv"><span>Segment</span><span>${esc(c.segment)}</span><span>Calling window</span><span>${esc(c.calling_window)}</span>
    <span>Preferred brands</span><span>${esc(c.preferred_brands.join(", "))}</span><span>Buys every</span><span>${c.purchase_frequency_days} days</span>
@@ -201,6 +222,7 @@ function render(o){
   call = o;
   $("#state").textContent = o.closed ? "Call ended · " + o.outcome.replace(/_/g, " ") : "State: " + o.state + (o.pending ? " · waiting for " + o.pending.replace(/_/g, " ") : "");
   if (o.listen_lang && !o.closed) $("#listen").value = o.listen_lang;
+  if (o.lang) setChips(o.lang);
   $("#cart").innerHTML = o.cart.length ? `<table><tr><th>Product</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Value</th></tr>${o.cart.map(c => `<tr><td>${esc(c.product)} ${esc(c.pack_size)}<div class="muted">${c.sku_id} · stock ${c.stock_now}</div></td><td class="n">${c.quantity_units}</td><td class="n">${inr(c.unit_price_inr)}</td><td class="n">${inr(c.line_value_inr)}</td></tr>`).join("")}</table><div class="tot"><span>Order value</span><span>${inr(o.cart_value_inr)}</span></div>` : '<span class="muted">Empty.</span>';
   $("#events").innerHTML = o.events.length ? o.events.map(e => `<div class="ev ${e.type}"><b>${e.type.replace(/_/g, " ")}</b>${esc(e.details)}${e.due_at ? `<div class="muted">Due: ${esc(e.due_at)}</div>` : ""}<div class="muted">${esc(e.id)}</div></div>`).join("") : '<span class="muted">None yet.</span>';
   if (o.order) $("#order").innerHTML = (o.oms_ack || last ? `<div class="why">OMS: ${esc((o.oms_ack || last).status)} · ${esc((o.oms_ack || last).dms_reference)}</div>` : "") + `<pre>${esc(JSON.stringify(o.order, null, 2))}</pre>`;
@@ -215,7 +237,7 @@ async function startCall(){
   if (!sel) return;
   last = null;
   $("#chat").innerHTML = "";
-  const o = await api("/api/call/start", {retailer_id: sel});
+  const o = await api("/api/call/start", {retailer_id: sel, language: $("#clang").value || null});
   if (o.system) bubble("sys", o.reply); else bubble("agent", o.reply, o.reply_source !== o.reply ? o.reply_source : "");
   render(o); say(o);
 }
@@ -250,7 +272,15 @@ function say(o){
   const vs = speechSynthesis.getVoices();
   const chosen = $("#voice").value && vs.find(v => v.name === $("#voice").value);
   const lang = o.voice_lang || "en-IN";
-  u.voice = chosen || vs.find(v => v.lang === lang) || vs.find(v => v.lang && v.lang.startsWith(lang.slice(0, 2))) || vs.find(v => v.lang === "hi-IN") || null;
+  const regional = ["ta", "bn", "or"].includes(lang.slice(0, 2));
+  const match = vs.find(v => v.lang === lang) || vs.find(v => v.lang && v.lang.replace("_", "-").startsWith(lang.slice(0, 2)));
+  if (regional && !match && !chosen) {
+    // No Tamil / Bengali / Odia voice installed: a Hindi or English voice cannot read that script.
+    $("#interim").textContent = "This browser has no " + ({ta:"Tamil", bn:"Bengali", or:"Odia"})[lang.slice(0, 2)] +
+      " voice, so Ira's reply is shown as text. Microsoft Edge and Chrome on Android include these voices.";
+    afterSpeech(o); return;
+  }
+  u.voice = chosen || match || vs.find(v => v.lang === "hi-IN") || null;
   u.lang = u.voice ? u.voice.lang : lang;
   u.rate = 1.02;
   speaking = true;
@@ -269,7 +299,7 @@ const MIC_HELP = {
   "not-allowed": "Microphone is blocked. Click the lock icon in the address bar, set Microphone to Allow, then reload.",
   "service-not-allowed": "This browser does not allow speech recognition here. Use Google Chrome or Microsoft Edge, or type instead.",
   "audio-capture": "No microphone found. Check that a mic is connected and selected in your system sound settings.",
-  "network": "Speech service could not be reached. Use Google Chrome (Brave and some other browsers block it) and check your internet.",
+  "network": "This browser cannot reach the speech service. Arc, Brave and Opera do not include it: open this page in Google Chrome or Microsoft Edge.",
   "language-not-supported": "This mic language is not supported by your browser. Switch Mic language to Hindi or English (India).",
   "aborted": ""
 };
@@ -289,6 +319,8 @@ async function ensureMic(){
 }
 async function startListening(){
   if (!SR) { $("#interim").textContent = "Speech recognition needs Google Chrome or Microsoft Edge. You can type instead."; return; }
+  const arc = getComputedStyle(document.documentElement).getPropertyValue("--arc-palette-title");
+  if (arc) { $("#interim").textContent = "Arc does not support speech recognition. Open this page in Google Chrome or Microsoft Edge, or type instead."; return; }
   if (navigator.brave) { $("#interim").textContent = "Brave blocks speech recognition. Open this page in Google Chrome or Edge, or type instead."; return; }
   if (listening || speaking || !call || call.closed) return;
   listening = true;

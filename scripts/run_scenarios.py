@@ -17,17 +17,24 @@ from agent.dialogue import Call  # noqa: E402
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs", "scenario_report.md")
 
 
+NATIVE = {  # cooperative retailer replies in Tamil, Bengali and Odia
+    "ta": {"no": "வேண்டாம்", "yes": "ஆமாம், ஆர்டர் பண்ணுங்க", "done": "போதும்"},
+    "bn": {"no": "না, এখন না", "yes": "হ্যাঁ, অর্ডার করে দিন", "done": "আর কিছু লাগবে না"},
+    "or": {"no": "ନାହିଁ", "yes": "ହଁ, ଅର୍ଡର କରିଦିଅନ୍ତୁ", "done": "ଆଉ କିଛି ନାହିଁ"},
+}
+
+
 def finish(c: Call, log: list, max_steps: int = 6):
     """After the scripted turns, play a cooperative retailer until the call ends."""
     for _ in range(max_steps):
         if c.closed:
             return
         if c.pending and c.pending["type"] == "cross_sell":
-            say_ = "nahi, abhi nahi" if c.lang == "hi" else "No, not now"
+            say_ = NATIVE.get(c.lang, {}).get("no") or ("nahi, abhi nahi" if c.lang == "hi" else "No, not now")
         elif c.state == "confirm":
-            say_ = "haan confirm kar dijiye" if c.lang == "hi" else "Yes, please place it"
+            say_ = NATIVE.get(c.lang, {}).get("yes") or ("haan confirm kar dijiye" if c.lang == "hi" else "Yes, please place it")
         else:
-            say_ = "bas itna hi" if c.lang == "hi" else "That's all"
+            say_ = NATIVE.get(c.lang, {}).get("done") or ("bas itna hi" if c.lang == "hi" else "That's all")
         r = c.handle(say_)
         log.append(("Retailer", say_))
         log.append(("Agent", r["reply"]))
@@ -68,6 +75,10 @@ def main():
     xs = next(r.rid for r in ds.retailers.values() if r.language == "Hindi" and not r.do_not_call
               and "saffola gold" in r.cross_sell.lower() and ds.stock(r.distributor, "P006") > 0
               and ds.stock(r.distributor, "P001") >= 10)
+
+    def store(lang):
+        return next(r.rid for r in sorted(ds.retailers.values(), key=lambda r: r.rid) if r.language == lang
+                    and not r.do_not_call and ds.stock(r.distributor, "P001") >= 10 and ds.stock(r.distributor, "P002") >= 12)
 
     cases = [
         ("CS01", "Interested retailer", R, ["haan ji", "Parachute 500 ml ka stock kam hai, 12 bhej do"],
@@ -127,8 +138,17 @@ def main():
          lambda c: order_qty(c, "P001") == 120, "Clarified box size: 10 x 12 = 120 pieces"),
         ("S6", "Refuses order, agrees to callback", R, ["haan", "abhi order nahi dena, kal subah call kar lena"],
          lambda c: "callback" in types(c) and not c.order, "Callback created for tomorrow morning"),
-        ("X1", "Tamil retailer without LLM (English fallback)", "R010", ["Yes, speaking", "Send 10 Parachute 500 ml", "That's all"],
-         lambda c: order_qty(c, "P001") == 10 or order_qty(c, "P001") > 0 or c.order is not None, "Order taken in English"),
+        ("X1", "Tamil store, retailer answers in English", "R010", ["Yes, speaking", "Send 10 Parachute 500 ml", "That's all"],
+         lambda c: c.lang == "en" and order_qty(c, "P001") == 10, "Ira opens in Tamil, follows the retailer into English"),
+        ("L1", "Tamil call, no language model", store("Tamil"), ["ஆமாம், சொல்லுங்க", "பாராசூட் 500 ml பத்து பீஸ்", "பாராசூட் 200 ml பன்னிரண்டு பீஸ்"],
+         lambda c: c.lang == "ta" and order_qty(c, "P001") == 10 and order_qty(c, "P002") == 12 and c.order["confirmation_status"] == "CONFIRMED_BY_RETAILER",
+         "Whole call in Tamil; 10 + 12 Parachute confirmed"),
+        ("L2", "Bengali call, no language model", store("Bengali"), ["হ্যাঁ বলুন", "প্যারাসুট 500 ml দশটা আর প্যারাসুট 200 ml ১২টা"],
+         lambda c: c.lang == "bn" and order_qty(c, "P001") == 10 and order_qty(c, "P002") == 12 and c.order is not None,
+         "Whole call in Bengali; native digits and counting words understood"),
+        ("L3", "Odia call, no language model", store("Odia"), ["ହଁ କୁହନ୍ତୁ", "ପ୍ୟାରାସୁଟ୍ 500 ml ଦଶଟା", "ପ୍ୟାରାସୁଟ୍ 200 ml ୧୨ ପିସ୍"],
+         lambda c: c.lang == "or" and order_qty(c, "P001") == 10 and order_qty(c, "P002") == 12 and c.order is not None,
+         "Whole call in Odia; order confirmed"),
         ("X2", "Do-not-call retailer is never dialled", "R001", [],
          lambda c: c.outcome == "blocked_dnc", "Call blocked before dialling"),
         ("X3", "Early warning: retailer drifting away gets a sales visit", "R100", [],

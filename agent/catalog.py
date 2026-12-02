@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import re
 
+from .regional import UNIT as REG_UNIT
+
 from .data import DataStore
 
 # Product families: SKUs that differ only by pack size. Aliases are in normalised text form.
@@ -104,8 +106,7 @@ class Catalog:
 
     def unit_word(self, sku: str, qty: int, lang: str) -> str:
         u = self.ds.products[sku].unit.lower()
-        if "sachet" in u:
-            return "sachet" if qty == 1 else "sachets"
-        if "pack" in u:
-            return "pack" if qty == 1 else "packs"
-        return "piece" if qty == 1 else "pieces"
+        kind = "sachet" if "sachet" in u else "pack" if "pack" in u else "piece"
+        if lang in REG_UNIT:
+            return REG_UNIT[lang][kind]
+        return kind if qty == 1 else kind + "s"

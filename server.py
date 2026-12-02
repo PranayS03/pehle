@@ -115,7 +115,10 @@ class Handler(BaseHTTPRequestHandler):
                 rid = body.get("retailer_id")
                 if rid not in STATE["ds"].retailers:
                     return self._send(404, {"error": "unknown retailer"})
-                call = Call(STATE["ds"], STATE["cat"], rid)
+                lang = body.get("language") or None
+                if lang not in (None, "Hindi", "English", "Tamil", "Bengali", "Odia"):
+                    lang = None
+                call = Call(STATE["ds"], STATE["cat"], rid, language=lang)
                 STATE["calls"][call.call_id] = call
                 return self._send(200, call.start())
             if path.startswith("/api/call/") and path.endswith("/say"):

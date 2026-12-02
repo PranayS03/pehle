@@ -9,8 +9,8 @@ Built for the Marico x IIT Madras IGNITE build challenge (AI-powered General Tra
 | | |
 |---|---|
 | **Live demo** | **[pehle.onrender.com](https://pehle.onrender.com)** (free plan: first visit after a quiet spell takes about a minute to wake) |
-| Tests | 29 of 29 pass: 19 workbook scenarios, 6 surprise scenarios, 4 model and safety checks |
-| Languages | Hindi, Hinglish and English offline; 8 regional languages through an optional language model layer |
+| Tests | 32 of 32 pass: 19 workbook scenarios, 6 surprise scenarios, 3 regional-language calls, 4 model and safety checks |
+| Languages | Built in, no language model: Hindi, Hinglish, English, **Tamil, Bengali, Odia**. Other regional languages through an optional language model layer |
 | Voice | Two-way, hands-free, in the browser |
 | Dependencies | Python 3.9+ and `openpyxl` (numpy and matplotlib only for the Drift Watch chart) |
 
@@ -23,15 +23,17 @@ pip install -r requirements.txt
 python server.py
 ```
 
-Open **http://localhost:8000** in Chrome or Edge. Pick a store from the call plan, press **Start call**, then speak or type. R003 Friends Provisions (Hindi) is a good first call; R100 Sri Lakshmi Stores shows a Drift Watch flag.
+Open **http://localhost:8000** in Google Chrome or Microsoft Edge (Arc, Brave and Opera do not include browser speech recognition). Pick a store from the call plan, press **Start call**, then speak or type. R003 Friends Provisions (Hindi) is a good first call; R100 Sri Lakshmi Stores shows a Drift Watch flag.
 
 ```bash
-python scripts/run_scenarios.py   # all test scenarios   -> outputs/scenario_report.md
+python scripts/run_scenarios.py   # all 32 test scenarios -> outputs/scenario_report.md
 python scripts/plan_calls.py      # today's call plan    -> outputs/call_plan.csv
 python scripts/ews_demo.py        # Drift Watch chart    -> docs/ews_chart.png
 ```
 
-**Regional languages (optional).** Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Marathi, Odia and Assamese go through a language model, used only for translation:
+**Tamil, Bengali and Odia** are built in (`agent/regional.py`): Ira speaks written Tamil, Bengali and Odia lines, and the retailer's words (yes, no, numbers in words or native digits, units, brands, busy, complaint, do-not-call) are mapped onto the same tested parser, so quantities never pass through a language model. Pick a store in one of these languages, or choose the call language next to **Start call**. Replies are spoken when the browser has a voice for that language (Microsoft Edge does).
+
+**Other regional languages (optional).** Telugu, Kannada, Malayalam, Gujarati, Marathi and Assamese go through a language model, used only for translation:
 
 ```bash
 export LLM_PROVIDER=gemini GEMINI_API_KEY=your_key      # or
@@ -150,6 +152,7 @@ agent/nlu.py           intents, items, quantities
 agent/text.py          Hindi / Hinglish / English normalisation, number words
 agent/catalog.py       product and pack-size matching
 agent/responses.py     what Ira says, in Hinglish and English
+agent/regional.py      built-in Tamil, Bengali and Odia: word map in, written lines out
 agent/llm.py           optional translation layer (Gemini or OpenAI-compatible)
 agent/oms.py           order and task outputs
 agent/data.py          workbook loader
